@@ -1,0 +1,674 @@
+[
+    {
+        "crop": "Rice",
+        "disease": "Rice Blast (Magnaporthe oryzae)",
+        "symptoms": [
+            "Spindle-shaped lesions on leaves",
+            "Grayish center with reddish-brown margin",
+            "Lesions on nodes and panicle neck causing neck rot"
+        ],
+        "cause": "Fungal pathogen Magnaporthe oryzae under high humidity, warm temperatures, and high nitrogen application.",
+        "prevention": "Use resistant varieties, balance nitrogen application, maintain proper field water depth.",
+        "treatment": "Spray Tricyclazole 75% WP @ 0.6g/L or Isoprothiolane 40% EC @ 1.5ml/L at early symptom appearance."
+    },
+    {
+        "crop": "Rice",
+        "disease": "Bacterial Leaf Blight (Xanthomonas oryzae)",
+        "symptoms": [
+            "Water-soaked lesions on leaf margins",
+            "Wavy yellow-to-white streaks along leaf blades",
+            "Bacterial ooze beads on young leaves"
+        ],
+        "cause": "Bacterium Xanthomonas oryzae pv. oryzae spread through irrigation water, wind-blown rain, and crop debris.",
+        "prevention": "Ensure field drainage, avoid high nitrogen doses, use certified disease-free seeds.",
+        "treatment": "Spray Streptocycline @ 0.1g/L combined with Copper Oxychloride @ 2.5g/L at 10-day intervals."
+    },
+    {
+        "crop": "Rice",
+        "disease": "Brown Spot (Bipolaris oryzae)",
+        "symptoms": [
+            "Oval brown spots with yellow halo",
+            "Dark brown spots on grains causing seed discoloration",
+            "Seedling blight and poor grain filling"
+        ],
+        "cause": "Fungus Bipolaris oryzae favored by nutrient-deficient soils, particularly low potassium and manganese.",
+        "prevention": "Apply balanced fertilizer including potassium and micronutrients; treat seeds before sowing.",
+        "treatment": "Spray Mancozeb 75% WP @ 2g/L or Carbendazim 50% WP @ 1g/L at tillering stage."
+    },
+    {
+        "crop": "Wheat",
+        "disease": "Yellow/Stripe Rust (Puccinia striiformis)",
+        "symptoms": [
+            "Bright yellow pustules arranged in linear stripes on leaf blades",
+            "Pustules on leaf sheaths and glumes in severe cases",
+            "Stunted growth and shriveled grains"
+        ],
+        "cause": "Fungal spores airborne under cool (10-15\u00b0C) and moist conditions during winter months.",
+        "prevention": "Sow rust-resistant wheat varieties recommended for your zone. Avoid late sowing.",
+        "treatment": "Spray Tebuconazole 25.9% EC @ 1ml/L or Propiconazole 25% EC @ 1ml/L upon initial detection."
+    },
+    {
+        "crop": "Wheat",
+        "disease": "Loose Smut (Ustilago tritici)",
+        "symptoms": [
+            "Entire ear head converted into black powdery mass of spores",
+            "Spores blow away leaving bare rachis",
+            "Infected plants appear normal until heading"
+        ],
+        "cause": "Seed-borne fungus Ustilago tritici that infects flowers and remains dormant inside seeds.",
+        "prevention": "Solar heat seed treatment in summer or chemical seed treatment before sowing.",
+        "treatment": "Treat seeds with Carboxin 75% WP @ 2g/kg or Tebuconazole 2% DS @ 1.25g/kg seed before sowing."
+    },
+    {
+        "crop": "Maize",
+        "disease": "Turcicum Leaf Blight (Exserohilum turcicum)",
+        "symptoms": [
+            "Long elliptical grayish-green or tan lesions on leaves",
+            "Lesions merge causing severe leaf blight and premature drying",
+            "Reduced photosynthetic area and yield loss"
+        ],
+        "cause": "Fungus Exserohilum turcicum surviving in crop residue under mild temperatures and high humidity.",
+        "prevention": "Crop rotation with non-host crops, deep plowing of crop residues, resistant hybrids.",
+        "treatment": "Spray Mancozeb 75% WP @ 2.5g/L or Azoxystrobin 23% SC @ 1ml/L at 12-15 day intervals."
+    },
+    {
+        "crop": "Maize",
+        "disease": "Maydis Leaf Blight (Bipolaris maydis)",
+        "symptoms": [
+            "Small rectangular buff or light brown spots between veins",
+            "Dark brown borders on leaf lesions",
+            "Premature defoliation"
+        ],
+        "cause": "Bipolaris maydis fungus favored by warm, moist tropical conditions.",
+        "prevention": "Plant resistant cultivars and avoid continuous maize cropping.",
+        "treatment": "Spray Mancozeb @ 2.5g/L or Dithane M-45 upon first symptom observation."
+    },
+    {
+        "crop": "Barley",
+        "disease": "Barley Covered Smut (Ustilago hordei)",
+        "symptoms": [
+            "Grain kernels replaced by persistent dark brown spore masses covered by membrane",
+            "Stunted heads",
+            "Smutted heads remain intact until threshing"
+        ],
+        "cause": "Seed-borne fungus Ustilago hordei.",
+        "prevention": "Use certified clean seeds; practice seed treatment.",
+        "treatment": "Treat seeds with Vitavax (Carboxin) @ 2.5g/kg seed prior to sowing."
+    },
+    {
+        "crop": "Pearl Millet",
+        "disease": "Downy Mildew / Green Ear (Sclerospora graminicola)",
+        "symptoms": [
+            "Chlorotic whitish streaks on leaves with downy fungal growth on underside",
+            "Earhead transformed into green leafy structures (green ear)",
+            "Total grain loss on affected heads"
+        ],
+        "cause": "Soil-borne and seed-borne oomycete Sclerospora graminicola.",
+        "prevention": "Grow downy mildew resistant hybrids like HHB 67 Improved; rogue out infected plants.",
+        "treatment": "Seed treatment with Metalaxyl-M 35% WS @ 6g/kg seed; foliar spray with Metalaxyl 8% + Mancozeb 64% WP @ 2g/L."
+    },
+    {
+        "crop": "Sorghum",
+        "disease": "Sorghum Grain Mold (Curvularia / Fusarium spp.)",
+        "symptoms": [
+            "Pink, white, orange, or black fungal discoloration on maturing grains",
+            "Soft chalky grains that break easily",
+            "Poor seed viability and mycotoxin accumulation"
+        ],
+        "cause": "Complex of fungi attacking grains during rainy or high humidity conditions at maturity.",
+        "prevention": "Select cultivars with loose panicle structure; harvest promptly at maturity.",
+        "treatment": "Spray Propiconazole @ 1ml/L or Mancozeb @ 2g/L at flowering and grain filling stages."
+    },
+    {
+        "crop": "Finger Millet",
+        "disease": "Ragi Blast (Pyricularia grisea)",
+        "symptoms": [
+            "Spindle-shaped spots on leaves",
+            "Blackening of neck joint causing neck blast and head breaking",
+            "Fingers become choked and grains fail to fill"
+        ],
+        "cause": "Fungus Pyricularia grisea spread by airborne spores in moist conditions.",
+        "prevention": "Use blast-resistant varieties (e.g., GPU 28, Indaf 9); avoid high nitrogen.",
+        "treatment": "Foliar spray with Tricyclazole 75% WP @ 0.6g/L or Kitazin 48% EC @ 1ml/L."
+    },
+    {
+        "crop": "Chickpea",
+        "disease": "Fusarium Wilt (Fusarium oxysporum f. sp. ciceris)",
+        "symptoms": [
+            "Drooping of petioles and leaflets",
+            "Internal dark brown to black vascular discoloration in stem roots",
+            "Patchy drying of plants in field"
+        ],
+        "cause": "Soil-borne fungus Fusarium oxysporum persisting in soil for several years.",
+        "prevention": "Grow wilt-resistant cultivars (e.g., JG 11, JAKI 9218); 3-year crop rotation.",
+        "treatment": "Seed treatment with Trichoderma viride @ 10g/kg or Carbendazim + Thiram (1:1) @ 3g/kg seed."
+    },
+    {
+        "crop": "Chickpea",
+        "disease": "Ascochyta Blight (Ascochyta rabiei)",
+        "symptoms": [
+            "Circular spots on leaves and pods with concentric rings of pycnidia",
+            "Girdling lesions on stems causing breakage",
+            "Brown lesions on pods affecting seeds"
+        ],
+        "cause": "Seed-borne and stubble-borne fungus Ascochyta rabiei under cool moist weather.",
+        "prevention": "Use clean disease-free seed; deep plow crop residue; practice crop rotation.",
+        "treatment": "Spray Chlorothalonil 75% WP @ 2g/L or Mancozeb 75% WP @ 2.5g/L."
+    },
+    {
+        "crop": "Pigeon Pea",
+        "disease": "Sterility Mosaic Disease (SMD Virus)",
+        "symptoms": [
+            "Excessive vegetative bushy growth with pale green small leaves",
+            "Complete suppression of flowering and podding",
+            "Mosaic pattern on leaves"
+        ],
+        "cause": "Pigeonpea sterility mosaic virus transmitted by eriophyid mites (Aceria cajani).",
+        "prevention": "Plant SMD-resistant varieties (e.g., Asha, BSMR 736); destroy volunteer pigeonpea plants.",
+        "treatment": "Control mite vectors by spraying Fenazaquin 10% EC @ 2ml/L or Propargite 57% EC @ 2ml/L."
+    },
+    {
+        "crop": "Lentil",
+        "disease": "Lentil Rust (Uromyces viciae-fabae)",
+        "symptoms": [
+            "Yellowish-white pustules on lower leaf surface",
+            "Pustules turn dark brown to black late in season",
+            "Defoliation and pod failure"
+        ],
+        "cause": "Airborne fungal rust spores favored by cloudy weather and cool temperatures.",
+        "prevention": "Early sowing; use resistant lines; avoid dense plant populations.",
+        "treatment": "Spray Hexaconazole 5% EC @ 1ml/L or Mancozeb @ 2g/L."
+    },
+    {
+        "crop": "Green Gram",
+        "disease": "Yellow Mosaic Disease (MYMV)",
+        "symptoms": [
+            "Alternating yellow and green patches on young leaves",
+            "Complete yellowing of leaf lamina in severe infection",
+            "Stunted plants with fewer, smaller pods"
+        ],
+        "cause": "Mungbean Yellow Mosaic Virus transmitted by whitefly (Bemisia tabaci).",
+        "prevention": "Grow resistant varieties (e.g., Samrat, IPM 02-3); yellow sticky traps for whitefly.",
+        "treatment": "Control whitefly vector with Imidacloprid 17.8% SL @ 0.5ml/L or Thiamethoxam 25% WG @ 0.3g/L."
+    },
+    {
+        "crop": "Black Gram",
+        "disease": "Powdery Mildew (Erysiphe polygoni)",
+        "symptoms": [
+            "White powdery spots on upper leaf surface, stems, and pods",
+            "Leaves turn yellowish-brown and drop off prematurely",
+            "Shriveled pods and seeds"
+        ],
+        "cause": "Fungus Erysiphe polygoni favored by dry warm days and cool humid nights.",
+        "prevention": "Sow early in the season; maintain optimum plant spacing.",
+        "treatment": "Spray Soluble Sulfur 80% WP @ 3g/L or Hexaconazole 5% EC @ 1ml/L."
+    },
+    {
+        "crop": "Cotton",
+        "disease": "Cotton Leaf Curl Disease (CLCuD Virus)",
+        "symptoms": [
+            "Upward/downward curling of leaf margins",
+            "Thickening of leaf veins and enation (leaf-like outgrowths) on underside",
+            "Severe stunting and reduced boll formation"
+        ],
+        "cause": "Cotton leaf curl virus transmitted by whitefly (Bemisia tabaci).",
+        "prevention": "Grow CLCuD-resistant Bt cotton hybrids; destroy weed hosts like Abutilon.",
+        "treatment": "Control whitefly vector with Diafenthiuron 50% WP @ 1.25g/L or Spiromesifen 22.9% SC @ 1ml/L."
+    },
+    {
+        "crop": "Cotton",
+        "disease": "Bacterial Blight / Angular Leaf Spot (Xanthomonas citri)",
+        "symptoms": [
+            "Angular water-soaked lesions bounded by leaf veins on leaves",
+            "Black arm symptoms on petioles and stems causing stem breakage",
+            "Water-soaked sunken brown lesions on bolls"
+        ],
+        "cause": "Bacterium Xanthomonas citri pv. malvacearum spread through wind and rain splash.",
+        "prevention": "Delint seeds with sulfuric acid; use disease-free seed.",
+        "treatment": "Spray Streptocycline @ 0.1g/L + Copper Oxychloride @ 2.5g/L."
+    },
+    {
+        "crop": "Sugarcane",
+        "disease": "Red Rot (Colletotrichum falcatum)",
+        "symptoms": [
+            "Reddening of internal stem tissues with crosswise white patches",
+            "Alcoholic sour odor from split stalks",
+            "Drying of cane tops and yellowing of leaves"
+        ],
+        "cause": "Fungus Colletotrichum falcatum spread through infected seed setts and water.",
+        "prevention": "Plant red rot resistant varieties (CO 0238, CO 86032); moist hot air treatment of setts.",
+        "treatment": "Dip setts in Carbendazim 50% WP @ 2g/L for 15 mins before planting; rogue out diseased clumps."
+    },
+    {
+        "crop": "Sugarcane",
+        "disease": "Sugarcane Smut (Sporisorium scitamineum)",
+        "symptoms": [
+            "Production of a long, whip-like black structure from growing point",
+            "Whip covered with thin silvery membrane containing dark spores",
+            "Stunted thin tillers resembling grass"
+        ],
+        "cause": "Fungus Sporisorium scitamineum spread by wind-borne spores and seed setts.",
+        "prevention": "Rogue out smut whips in cloth bags before spores release; use smut-free setts.",
+        "treatment": "Treat seed setts with Triadimefon 25% WP @ 1g/L or Propiconazole @ 1ml/L before planting."
+    },
+    {
+        "crop": "Jute",
+        "disease": "Stem Rot / Macrophomina Blight (Macrophomina phaseolina)",
+        "symptoms": [
+            "Brownish water-soaked spots on stem near ground level",
+            "Stem becomes black, shreds, and rots",
+            "Black pycnidia appear on infected bark"
+        ],
+        "cause": "Soil-borne and seed-borne fungus Macrophomina phaseolina.",
+        "prevention": "Crop rotation with rice; balanced fertilizer application; seed dressing.",
+        "treatment": "Spray Carbendazim 50% WP @ 1g/L or Mancozeb @ 2g/L."
+    },
+    {
+        "crop": "Rubber",
+        "disease": "Abnormal Leaf Fall (Phytophthora meadii)",
+        "symptoms": [
+            "Water-soaked lesions on green pods and leaves",
+            "Heavy leaf fall during monsoon season with dull green fallen leaves",
+            "Lesions on petioles with droplets of latex"
+        ],
+        "cause": "Oomycete Phytophthora meadii favored by continuous heavy rains and high humidity.",
+        "prevention": "Prophylactic crown spraying with Bordeaux mixture before onset of monsoon.",
+        "treatment": "Spray 1% Bordeaux mixture or Copper Oxychloride in oil using aeroplanes/power sprayers."
+    },
+    {
+        "crop": "Groundnuts",
+        "disease": "Tikka Leaf Spot (Cercospora arachidicola / Phaeoisariopsis)",
+        "symptoms": [
+            "Early Tikka: Circular reddish-brown spots with yellow halo on upper leaf surface",
+            "Late Tikka: Dark brown/black spots without yellow halo on lower surface",
+            "Severe defoliation leaving bare stems"
+        ],
+        "cause": "Airborne fungi Cercospora arachidicola and Phaeoisariopsis personata.",
+        "prevention": "Crop rotation; destroy crop residue; use moderately resistant varieties.",
+        "treatment": "Spray Mancozeb 75% WP @ 2g/L + Carbendazim 50% WP @ 1g/L or Tebuconazole @ 1ml/L at 14-day intervals."
+    },
+    {
+        "crop": "Mustard",
+        "disease": "Alternaria Blight (Alternaria brassicae)",
+        "symptoms": [
+            "Concentric zonate dark brown spots on leaves, stems, and pods",
+            "Black spots on pods leading to premature pod shattering",
+            "Shriveled small seeds"
+        ],
+        "cause": "Airborne fungal pathogen Alternaria brassicae favored by cool moist weather and foggy mornings.",
+        "prevention": "Timely sowing by mid-October; avoid dense crop stand.",
+        "treatment": "Spray Mancozeb 75% WP @ 2.5g/L or Iprodione 50% WP @ 2g/L at 45 and 60 days after sowing."
+    },
+    {
+        "crop": "Mustard",
+        "disease": "White Rust (Albugo candida)",
+        "symptoms": [
+            "White to cream-colored raised pustules on lower leaf surface",
+            "Floral malformation and hypertrophy (staghead) of flowering shoots",
+            "Sterility in malformed flowers"
+        ],
+        "cause": "Soil and seed-borne oomycete Albugo candida.",
+        "prevention": "Use clean seed; destroy stagheads; practice crop rotation.",
+        "treatment": "Spray Metalaxyl 8% + Mancozeb 64% WP @ 2g/L or Copper Oxychloride @ 2.5g/L."
+    },
+    {
+        "crop": "Soybeans",
+        "disease": "Soybean Rust (Phakopsora pachyrhizi)",
+        "symptoms": [
+            "Small tan to dark brown polygonal lesions on undersides of leaves",
+            "Volcano-shaped pustules releasing tan spores",
+            "Rapid yellowing and premature leaf drop"
+        ],
+        "cause": "Airborne fungal spores spread rapidly in humid, warm conditions.",
+        "prevention": "Monitor fields regularly; plant early-maturing cultivars.",
+        "treatment": "Spray Hexaconazole 5% EC @ 1ml/L or Propiconazole 25% EC @ 1ml/L upon initial appearance."
+    },
+    {
+        "crop": "Sunflower",
+        "disease": "Alternaria Leaf Blight (Alternaria helianthi)",
+        "symptoms": [
+            "Dark brown circular to angular spots with yellow halo on leaves",
+            "Linear lesions on stem and ray florets",
+            "Drying and dropping of lower leaves"
+        ],
+        "cause": "Fungus Alternaria helianthi favored by rain during seed filling.",
+        "prevention": "Use certified seed; seed treatment with Trichoderma.",
+        "treatment": "Spray Mancozeb 75% WP @ 2.5g/L or Zineb @ 2g/L."
+    },
+    {
+        "crop": "Mango",
+        "disease": "Mango Anthracnose (Colletotrichum gloeosporioides)",
+        "symptoms": [
+            "Dark brown to black spots on tender leaves, twigs, and flower panicles",
+            "Blossom blight causing severe flower drop",
+            "Tear-stain dark sunken lesions on maturing fruits"
+        ],
+        "cause": "Fungus Colletotrichum gloeosporioides surviving on dead twigs under wet warm weather.",
+        "prevention": "Prune diseased twigs after harvest; field sanitation; maintain canopy air movement.",
+        "treatment": "Spray Carbendazim 50% WP @ 1g/L or Copper Oxychloride @ 3g/L or Azoxystrobin @ 1ml/L."
+    },
+    {
+        "crop": "Mango",
+        "disease": "Powdery Mildew (Oidium mangiferae)",
+        "symptoms": [
+            "White powdery fungal growth on panicles, leaves, and young fruits",
+            "Infected flowers drop before fruit set",
+            "Infested young fruits turn rusty and drop"
+        ],
+        "cause": "Fungus Oidium mangiferae favored by cool nights and warm dry days during flowering.",
+        "prevention": "Monitor panicles at emergence stage.",
+        "treatment": "Spray Wettable Sulfur 80% WP @ 3g/L or Hexaconazole 5% EC @ 1ml/L at flower emergence."
+    },
+    {
+        "crop": "Banana",
+        "disease": "Panama Wilt / Fusarium Wilt TR4 (Fusarium oxysporum f. sp. cubense)",
+        "symptoms": [
+            "Yellowing of lower leaves progressing upwards",
+            "Buckling of petioles at leaf base creating skirt of dead leaves",
+            "Internal reddish-brown vascular discoloration in pseudostem"
+        ],
+        "cause": "Soil-borne fungus Fusarium oxysporum TR4 surviving in soil for decades.",
+        "prevention": "Plant clean tissue-culture plantlets; quarantine infected plots; avoid soil movement.",
+        "treatment": "Drench around plant base with Carbendazim 50% WP @ 2g/L or Trichoderma harzianum soil application."
+    },
+    {
+        "crop": "Banana",
+        "disease": "Sigatoka Leaf Spot (Mycosphaerella musicola)",
+        "symptoms": [
+            "Small pale green specks on leaves expanding into brown streaks",
+            "Elliptical spots with gray centers and dark brown borders",
+            "Large scale leaf necrosis and premature ripening"
+        ],
+        "cause": "Airborne fungus Mycosphaerella musicola active under tropical high rainfall.",
+        "prevention": "De-leaf infected leaves; improve drainage and plant spacing.",
+        "treatment": "Spray Mineral Oil @ 10ml/L mixed with Propiconazole @ 1ml/L or Carbendazim @ 1g/L."
+    },
+    {
+        "crop": "Orange",
+        "disease": "Citrus Canker (Xanthomonas citri)",
+        "symptoms": [
+            "Raised corky, scab-like brown spots on leaves, twigs, and fruits",
+            "Yellow halo surrounding leaf lesions",
+            "Premature fruit drop and reduced market value"
+        ],
+        "cause": "Bacterium Xanthomonas citri spread by wind-driven rain and leaf miner insect injuries.",
+        "prevention": "Control citrus leaf miner; prune affected twigs before spring flush.",
+        "treatment": "Spray Copper Oxychloride 50% WP @ 3g/L combined with Streptocycline @ 0.1g/L."
+    },
+    {
+        "crop": "Apple",
+        "disease": "Apple Scab (Venturia inaequalis)",
+        "symptoms": [
+            "Olive-green velvety spots on young leaves and sepals",
+            "Dark olive to black corky scabby lesions on fruits",
+            "Fruit distortion and cracking"
+        ],
+        "cause": "Ascomycete fungus Venturia inaequalis favored by cool wet spring weather.",
+        "prevention": "Collect and destroy fallen leaf litter in autumn; prune canopy for aeration.",
+        "treatment": "Spray Difenoconazole 25% EC @ 0.5ml/L or Mancozeb @ 2.5g/L at pink bud and petal fall stages."
+    },
+    {
+        "crop": "Grapes",
+        "disease": "Downy Mildew (Plasmopara viticola)",
+        "symptoms": [
+            "Yellow oily spots ('oil spots') on upper leaf surface",
+            "White dense downy fungal growth on underside of leaves",
+            "Berries turn brown, shrivel, and drop"
+        ],
+        "cause": "Oomycete Plasmopara viticola spread by rain splashes during warm humid weather.",
+        "prevention": "Prune lower leaves; install overhead shelters; optimize canopy ventilation.",
+        "treatment": "Spray Metalaxyl 8% + Mancozeb 64% WP @ 2g/L or Cymoxanil + Mancozeb @ 2g/L."
+    },
+    {
+        "crop": "Pomegranate",
+        "disease": "Bacterial Blight / Teliya Disease (Xanthomonas axonopodis)",
+        "symptoms": [
+            "Water-soaked dark brown spots on leaves and stems",
+            "Black star-shaped cracks on fruits ('Teliya' symptom)",
+            "Cankerous lesions on branches leading to dieback"
+        ],
+        "cause": "Bacterium Xanthomonas axonopodis pv. punicae spread through rain, pruners, and wind.",
+        "prevention": "Use disease-free tissue culture plants; sterilize pruning shears with alcohol; field sanitation.",
+        "treatment": "Spray Streptocycline @ 0.5g/L + Copper Oxychloride @ 2.5g/L or Bronopol @ 0.5g/L."
+    },
+    {
+        "crop": "Papaya",
+        "disease": "Papaya Ring Spot Disease (PRSV Virus)",
+        "symptoms": [
+            "Yellow mosaic pattern and shoe-stringing malformation on leaves",
+            "Water-soaked dark green rings on green fruits and stems",
+            "Severe stunting and unpalatable fruits"
+        ],
+        "cause": "Papaya Ringspot Virus transmitted by aphid species.",
+        "prevention": "Grow PRSV-resistant varieties; isolate papaya orchards from cucurbit crops.",
+        "treatment": "Control aphid vectors with Imidacloprid 17.8% SL @ 0.5ml/L; rogue out infected plants."
+    },
+    {
+        "crop": "Watermelon",
+        "disease": "Fusarium Wilt of Watermelon (Fusarium oxysporum)",
+        "symptoms": [
+            "Sudden wilting of vines starting from leaf tips",
+            "Vascular discoloration in root and lower stem",
+            "Drying up of vines during fruit setting"
+        ],
+        "cause": "Soil-borne fungus Fusarium oxysporum f. sp. niveum.",
+        "prevention": "Rotate with non-cucurbit crops for 4-5 years; graft onto resistant rootstocks.",
+        "treatment": "Drench soil around plants with Carbendazim 50% WP @ 2g/L or Trichoderma harzianum."
+    },
+    {
+        "crop": "Potato",
+        "disease": "Late Blight (Phytophthora infestans)",
+        "symptoms": [
+            "Water-soaked dark brown-to-black lesions on leaf tips and margins",
+            "White cottony fungal growth on underside of leaves under high humidity",
+            "Rotting of tubers with reddish-brown dry rot inside"
+        ],
+        "cause": "Oomycete Phytophthora infestans favored by cool temperatures (15-20\u00b0C) and relative humidity >90%.",
+        "prevention": "Use certified disease-free seed tubers, earthing up soil, avoid overhead irrigation.",
+        "treatment": "Spray Cymoxanil 8% + Mancozeb 64% WP @ 2.5g/L or Dimethomorph 50% WP @ 1g/L at initial disease forecast."
+    },
+    {
+        "crop": "Potato",
+        "disease": "Early Blight (Alternaria solani)",
+        "symptoms": [
+            "Target-board brown spots with concentric rings on older leaves",
+            "Yellowing around leaf spots",
+            "Tuber lesions with dark sunken margins"
+        ],
+        "cause": "Fungus Alternaria solani favored by warm temperatures and alternating wet/dry periods.",
+        "prevention": "Ensure adequate nitrogen supply; harvest tubers at full maturity.",
+        "treatment": "Spray Mancozeb 75% WP @ 2.5g/L or Chlorothalonil 75% WP @ 2g/L."
+    },
+    {
+        "crop": "Tomato",
+        "disease": "Tomato Leaf Curl Virus (ToLCV)",
+        "symptoms": [
+            "Severe upward curling, yellowing, and puckering of leaves",
+            "Stunted growth with thick bushy plant architecture",
+            "Flower drop and complete lack of fruit set"
+        ],
+        "cause": "Tomato Leaf Curl Virus transmitted by whitefly (Bemisia tabaci).",
+        "prevention": "Use yellow sticky traps; plant virus-tolerant hybrids (e.g., Arka Rakshak); place 40-mesh insect nets.",
+        "treatment": "Control whitefly vector with Cyantraniliprole 10.26% OD @ 1.8ml/L or Imidacloprid @ 0.5ml/L."
+    },
+    {
+        "crop": "Tomato",
+        "disease": "Tomato Early Blight (Alternaria solani)",
+        "symptoms": [
+            "Dark brown spots with concentric rings on lower leaves",
+            "Stem lesions near soil line causing collar rot",
+            "Sunken dark leathery lesions at stem end of fruits"
+        ],
+        "cause": "Airborne fungus Alternaria solani active under warm humid conditions.",
+        "prevention": "Mulching soil; crop rotation; staking plants to keep foliage off ground.",
+        "treatment": "Spray Mancozeb 75% WP @ 2.5g/L or Azoxystrobin @ 1ml/L."
+    },
+    {
+        "crop": "Onion",
+        "disease": "Purple Blotch (Alternaria porri)",
+        "symptoms": [
+            "Small water-soaked sunken lesions with purple centers on leaves and seed stalks",
+            "Lesions enlarge, turn dark brown, and girdle leaf blades",
+            "Bulb decay at neck region during storage"
+        ],
+        "cause": "Fungus Alternaria porri spread by wind spores during warm humid weather.",
+        "prevention": "Field sanitation; balanced fertilizer; avoid dense planting.",
+        "treatment": "Spray Mancozeb 75% WP @ 2.5g/L combined with Sticker/Spreader @ 1ml/L."
+    },
+    {
+        "crop": "Cauliflower",
+        "disease": "Black Rot (Xanthomonas campestris)",
+        "symptoms": [
+            "V-shaped yellow lesions on leaf margins with black veins inside lesion",
+            "Blackening of vascular ring inside stem and head",
+            "Foul odor and head rotting"
+        ],
+        "cause": "Bacterium Xanthomonas campestris pv. campestris spread by seed and water splashes.",
+        "prevention": "Hot water seed treatment (50\u00b0C for 30 mins); 3-year crop rotation.",
+        "treatment": "Spray Streptocycline @ 0.1g/L + Copper Oxychloride @ 2.5g/L."
+    },
+    {
+        "crop": "Cabbage",
+        "disease": "Clubroot (Plasmodiophora brassicae)",
+        "symptoms": [
+            "Swelling and club-like distortion of roots",
+            "Wilting of leaves during warm sunny days with recovery at night",
+            "Stunted yellowing plants with no head formation"
+        ],
+        "cause": "Soil-borne pathogen Plasmodiophora brassicae surviving in acidic soils for 10+ years.",
+        "prevention": "Raise soil pH to 7.2-7.5 using hydrated lime; improve field drainage.",
+        "treatment": "Drench soil around plants with Flusulfamide or Benomyl; apply lime to field soil."
+    },
+    {
+        "crop": "Brinjal",
+        "disease": "Phomopsis Blight (Phomopsis vexans)",
+        "symptoms": [
+            "Circular brown spots on leaves with pale gray center containing pycnidia",
+            "Sunken dark brown spots on fruits causing fruit rot",
+            "Seedling damping-off and stem cankers"
+        ],
+        "cause": "Fungus Phomopsis vexans spread by rain splash and contaminated seeds.",
+        "prevention": "Use disease-free seed; hot water seed treatment; destroy infected crop debris.",
+        "treatment": "Spray Carbendazim 50% WP @ 1g/L or Zineb 75% WP @ 2g/L."
+    },
+    {
+        "crop": "Lady Finger",
+        "disease": "Yellow Vein Mosaic Virus (YVMV)",
+        "symptoms": [
+            "Yellowing of leaf veins forming a bright yellow network",
+            "Complete yellowing of leaf lamina in severe stage",
+            "Small, hard, yellowish-green stunted pods"
+        ],
+        "cause": "Yellow vein mosaic virus transmitted by whitefly (Bemisia tabaci).",
+        "prevention": "Grow YVMV-resistant varieties (e.g., Arka Anamika, Parbhani Kranti); yellow sticky traps.",
+        "treatment": "Control whitefly vector by spraying Thiamethoxam 25% WG @ 0.3g/L or Acetamiprid 20% SP @ 0.2g/L."
+    },
+    {
+        "crop": "Chilli",
+        "disease": "Chilli Leaf Curl Virus (ChLCV)",
+        "symptoms": [
+            "Upward rolling, curling, and puckering of leaves",
+            "Reduction in leaf size and stunting of plants",
+            "Crowded bushy leaves with very few small pungent fruits"
+        ],
+        "cause": "Begomovirus transmitted by whitefly (Bemisia tabaci).",
+        "prevention": "Border crop with maize/sorghum; yellow sticky traps; plant resistant hybrids.",
+        "treatment": "Spray Imidacloprid 17.8% SL @ 0.5ml/L or Fipronil 5% SC @ 1.5ml/L."
+    },
+    {
+        "crop": "Chilli",
+        "disease": "Chilli Anthracnose / Fruit Rot (Colletotrichum capsici)",
+        "symptoms": [
+            "Circular dark sunken spots on ripe red fruits with concentric rings of acervuli",
+            "Fruits dry up and turn straw colored",
+            "Dieback of twigs starting from tip"
+        ],
+        "cause": "Seed-borne and airborne fungus Colletotrichum capsici.",
+        "prevention": "Collect seeds from healthy fruits; seed treatment; field sanitation.",
+        "treatment": "Spray Azoxystrobin 23% SC @ 1ml/L or Mancozeb 75% WP @ 2.5g/L."
+    },
+    {
+        "crop": "Black Pepper",
+        "disease": "Quick Wilt / Foot Rot (Phytophthora capsici)",
+        "symptoms": [
+            "Dark water-soaked lesions on leaves rapidly causing foliar wilting",
+            "Rotting of collar region and underground roots",
+            "Entire vine wilts and dies within 2-3 weeks"
+        ],
+        "cause": "Soil-borne oomycete Phytophthora capsici triggered by heavy monsoon rains and waterlogging.",
+        "prevention": "Provide proper drainage channels; apply Trichoderma harzianum with FYM around vine base.",
+        "treatment": "Drench root zone and spray foliage with 1% Bordeaux mixture or Potassium Phosphonate @ 3ml/L."
+    },
+    {
+        "crop": "Cardamom",
+        "disease": "Katte Disease / Mosaic Virus",
+        "symptoms": [
+            "Discontinuous pale green to yellow streaks parallel to leaf veins",
+            "Young emerging leaves show mosaic mottling",
+            "Progressive decline in tillering and 80%+ yield loss"
+        ],
+        "cause": "Cardamom mosaic virus (CdMV) transmitted by banana aphid (Pentalonia nigronervosa).",
+        "prevention": "Rogue out and burn infected clumps immediately; use virus-free planting material.",
+        "treatment": "Control aphid vector with Dimethoate 30% EC @ 2ml/L or Quinalphos 25% EC @ 2ml/L."
+    },
+    {
+        "crop": "Ginger",
+        "disease": "Soft Rot / Rhizome Rot (Pythium aphanidermatum)",
+        "symptoms": [
+            "Water-soaked lesions on collar region of pseudostem",
+            "Yellowing of leaf tips extending downwards along leaf margins",
+            "Rhizomes turn soft, watery, foul smelling, and rot completely"
+        ],
+        "cause": "Soil-borne fungus Pythium aphanidermatum favored by poor drainage and high soil moisture.",
+        "prevention": "Select well-drained raised beds; treat seed rhizomes before storage and planting.",
+        "treatment": "Drench beds with Metalaxyl 8% + Mancozeb 64% WP @ 2g/L or Copper Oxychloride @ 3g/L."
+    },
+    {
+        "crop": "Turmeric",
+        "disease": "Rhizome Rot (Pythium / Fusarium spp.)",
+        "symptoms": [
+            "Yellowing and wilting of lower leaves",
+            "Basal pseudostem turns soft and rots at ground level",
+            "Rhizome core becomes brown, soft, and decays"
+        ],
+        "cause": "Soil-borne Pythium and Fusarium fungi encouraged by water stagnation.",
+        "prevention": "Plant on raised beds (15cm height); select disease-free seed rhizomes; treat with Trichoderma.",
+        "treatment": "Drench soil with Mancozeb 75% WP @ 3g/L or Metalaxyl + Mancozeb @ 2g/L."
+    },
+    {
+        "crop": "Garlic",
+        "disease": "Purple Blotch & Stemphylium Blight (Alternaria porri / Stemphylium)",
+        "symptoms": [
+            "Small white sunken spots on leaves enlarging into purplish lesions",
+            "Foliage dries prematurely from tip down",
+            "Bulbs remain small and soft"
+        ],
+        "cause": "Airborne fungi Alternaria porri and Stemphylium vesicarium under warm humid conditions.",
+        "prevention": "Avoid over-irrigation; clean cultivation; use healthy cloves.",
+        "treatment": "Spray Mancozeb 75% WP @ 2.5g/L + Hexaconazole 5% EC @ 1ml/L with sticker."
+    },
+    {
+        "crop": "Coriander",
+        "disease": "Stem Gall (Protomyces macrosporus)",
+        "symptoms": [
+            "Tumor-like vein galls and stem swellings on leaves, stems, and flower pedicels",
+            "Galls turn yellowish-brown and woody",
+            "Deformed seeds with poor essential oil content"
+        ],
+        "cause": "Soil-borne fungus Protomyces macrosporus.",
+        "prevention": "Solarize field soil; practice seed treatment; crop rotation.",
+        "treatment": "Spray Hexaconazole 5% EC @ 1ml/L or Carbendazim 50% WP @ 1g/L at early gall appearance."
+    },
+    {
+        "crop": "Cumin",
+        "disease": "Cumin Wilt (Fusarium oxysporum f. sp. cumini)",
+        "symptoms": [
+            "Drooping of tips of young plants",
+            "Leaves turn yellow, wilt, and dry up rapidly",
+            "Vascular dark brown discoloration in roots"
+        ],
+        "cause": "Soil-borne and seed-borne fungus Fusarium oxysporum.",
+        "prevention": "Adopt 3-year crop rotation; use clean seed treated with Trichoderma.",
+        "treatment": "Seed treatment with Carbendazim @ 2g/kg seed; drench soil with Carbendazim 50% WP @ 1g/L."
+    }
+]
