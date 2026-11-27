@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local databases
+.env
+db.sqlite3
+
+# JSON fallback storage created at runtime (may contain user data)
+backend/core/data/diseases.json
+backend/core/data/diagnostics.json
+backend/core/data/users.json
