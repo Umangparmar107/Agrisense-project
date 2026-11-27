@@ -32,6 +32,10 @@ The model is written from scratch in pure Python, without ML libraries (`backend
 4. **Zone filter:** the farmer's state is mapped to an agro-climatic zone, and crops unsuited to that zone are skipped. If nothing matches, the model falls back to all of India.
 5. **Ranking:** the model computes a weighted Euclidean distance (a nearest-neighbour approach) to every sample. The closest distance per crop becomes a 0–100 match score through exponential decay, and the top 5 crops are returned.
 
+### 📏 How accurate is it?
+
+I benchmarked this recommender in a separate project, [crop-recommendation-ml](https://github.com/Umangparmar107/crop-recommendation-ml), on 400 labelled rows from a public dataset. As deployed, with its hand-written reference values, it ranks the right crop first in **14.5%** of rows. The same formula with real training data as its reference table reaches **98.0%**, and a scikit-learn Gaussian Naive Bayes model reaches **99.5%**. The next step is to replace the hand-written reference table with the trained model.
+
 ## 🏗️ Architecture
 
 - **Backend:** Django 4.2 on Python 3.12, with one `core` app for views, routing and the model
