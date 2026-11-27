@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Diagnostic Scan History{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="card glass-card border-0 p-4">
+        
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h5 class="fw-bold mb-1 text-success-emphasis">
+                    <i class="fa-solid fa-clock-rotate-left me-2 text-success"></i>Diagnostic Scan Records
+                </h5>
+                <p class="text-muted small mb-0">Review past crop leaf scans and symptoms logged on your farm.</p>
+            </div>
+            <a href="{% url 'disease_identifier' %}" class="btn btn-primary btn-sm px-3 py-2">
+                <i class="fa-solid fa-plus me-1"></i>New Diagnosis
+            </a>
+        </div>
+        
+        <!-- History Table -->
+        {% if history %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-0 rounded-start-3">Date & Time</th>
+                            <th class="border-0">Crop Type</th>
+                            <th class="border-0">Observed Symptoms</th>
+                            <th class="border-0">AI Diagnosis</th>
+                            <th class="border-0 rounded-end-3 text-end">Match Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for scan in history %}
+                        <tr>
+                            <td class="text-muted small fw-semibold">{{ scan.formatted_date }}</td>
+                            <td class="fw-bold text-success-emphasis">{{ scan.crop }}</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% for symptom in scan.selected_symptoms %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 rounded-pill" style="font-size: 0.75rem;">
+                                            {{ symptom }}
+                                        </span>
+                                    {% empty %}
+                                        <span class="text-muted small">None selected</span>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge {% if scan.result_disease == 'Healthy / Undetermined' %}bg-success text-white{% else %}bg-danger text-white{% endif %} py-1 px-3 rounded-3">
+                                    {{ scan.result_disease }}
+                                </span>
+                            </td>
+                            <td class="text-end fw-bold fs-5 text-success-emphasis">{{ scan.score }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <div class="mb-4 text-muted"><i class="fa-solid fa-folder-open fs-1 opacity-25"></i></div>
+                <h5 class="fw-bold">No Records Found</h5>
+                <p class="text-muted small mb-4" style="max-width: 320px; margin: 0 auto;">You have not run any crop disease scans yet. Your diagnostic history reports will compile here.</p>
+                <a href="{% url 'disease_identifier' %}" class="btn btn-primary px-4 py-2 mt-2">
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Run First Scan
+                </a>
+            </div>
+        {% endif %}
+        
+    </div>
+</div>
+{% endblock %}

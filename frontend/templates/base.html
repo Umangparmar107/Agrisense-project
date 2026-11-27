@@ -1,0 +1,400 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agrisense - AI-Powered Smart Agriculture Platform to recommend crops, diagnose crop diseases, and consult farming assistants.">
+    <meta name="author" content="Agrisense Team">
+    <title class="notranslate" translate="no">Agrisense | AI-Powered Smart Agriculture</title>
+    <!-- Google Translate Preconnect & Speed Optimization -->
+    <link rel="preconnect" href="https://translate.google.com">
+    <link rel="preconnect" href="https://translate.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/index.css' %}" rel="stylesheet">
+    <style>
+        body { top: 0px !important; }
+        /* Hide Google Translate top banner bar */
+        .goog-te-banner-frame { display: none !important; }
+        .goog-te-gadget { font-size: 0px !important; }
+        .goog-te-gadget span { display: none !important; }
+        .skiptranslate { display: none !important; }
+        body > .skiptranslate { display: none !important; }
+
+        .lang-select-btn-base {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #2b3b32;
+            border-radius: 12px;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        .lang-select-btn-base:hover {
+            border-color: #198754;
+            color: #198754;
+            background: rgba(25, 135, 84, 0.05);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Hidden Google Translate Element -->
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <a href="{% url 'dashboard' %}" class="brand notranslate" translate="no">
+            <i class="fa-solid fa-leaf text-success"></i>
+            <span class="notranslate" translate="no">Agri<span class="brand-accent">sense</span></span>
+        </a>
+        
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="{% url 'dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span data-i18n="nav_dashboard">Dashboard</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{% url 'crop_recommender' %}" class="sidebar-link {% if request.resolver_match.url_name == 'crop_recommender' %}active{% endif %}">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span data-i18n="nav_crop_recommender">Crop Recommender</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{% url 'disease_identifier' %}" class="sidebar-link {% if request.resolver_match.url_name == 'disease_identifier' %}active{% endif %}">
+                    <i class="fa-solid fa-microscope"></i>
+                    <span data-i18n="nav_disease_identifier">Disease Identifier</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{% url 'disease_history' %}" class="sidebar-link {% if request.resolver_match.url_name == 'disease_history' %}active{% endif %}">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span data-i18n="nav_scan_history">Scan History</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{% url 'chatbot' %}" class="sidebar-link {% if request.resolver_match.url_name == 'chatbot' %}active{% endif %}">
+                    <i class="fa-solid fa-robot"></i>
+                    <span data-i18n="nav_ai_chat">AI Helper Chat</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{% url 'fertilizer_calculator' %}" class="sidebar-link {% if request.resolver_match.url_name == 'fertilizer_calculator' %}active{% endif %}">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span data-i18n="nav_fertilizer">Fertilizer Calculator</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{% url 'mandi_rates' %}" class="sidebar-link {% if request.resolver_match.url_name == 'mandi_rates' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span data-i18n="nav_mandi">Crop Rates</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{% url 'govt_schemes' %}" class="sidebar-link {% if request.resolver_match.url_name == 'govt_schemes' %}active{% endif %}">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <span data-i18n="nav_schemes">Govt Schemes</span>
+                </a>
+            </li>
+        </ul>
+        
+        <!-- Fixed Sidebar Footer: Logout Option -->
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}" class="sidebar-link text-danger-emphasis">
+                <i class="fa-solid fa-right-from-bracket text-danger"></i>
+                <span data-i18n="nav_logout" class="fw-bold">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper" id="main-wrapper">
+        <!-- Top header bar -->
+        <header class="header-nav" style="position: relative; z-index: 99999;">
+            <div class="d-flex align-items-center gap-3">
+                <!-- Sidebar Toggle — works on ALL screen sizes -->
+                <button class="toggle-sidebar-btn" id="sidebar-toggle" title="Toggle Sidebar" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h4 class="mb-0 fw-bold text-success-emphasis">
+                    {% block page_title %}Dashboard{% endblock %}
+                </h4>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- All Indian Languages Switcher Dropdown — visible ONLY on dashboard page -->
+                <div class="dropdown" id="baseLangDropdownContainer" style="position: relative; z-index: 100000; {% if request.resolver_match.url_name != 'dashboard' %}display: none;{% endif %}">
+                    <button class="btn lang-select-btn-base dropdown-toggle d-flex align-items-center gap-2" type="button" id="baseLangDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-globe text-success"></i>
+                        <span id="baseLangLabel">Language / भाषा</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 py-2" aria-labelledby="baseLangDropdown" style="max-height: 320px; overflow-y: auto; min-width: 200px; z-index: 999999 !important;">
+                        <li><a class="dropdown-item py-2 fw-semibold" href="#" onclick="setWebsiteLanguage('en'); return false;"><span class="me-2">🇬🇧</span> English</a></li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('hi'); return false;"><span class="me-2">🇮🇳</span> Hindi (हिंदी)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('gu'); return false;"><span class="me-2">🇮🇳</span> Gujarati (ગુજરાતી)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('mr'); return false;"><span class="me-2">🇮🇳</span> Marathi (मराठी)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('bn'); return false;"><span class="me-2">🇮🇳</span> Bengali (বাংলা)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('ta'); return false;"><span class="me-2">🇮🇳</span> Tamil (தமிழ்)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('te'); return false;"><span class="me-2">🇮🇳</span> Telugu (తెలుగు)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('kn'); return false;"><span class="me-2">🇮🇳</span> Kannada (ಕನ್ನಡ)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('ml'); return false;"><span class="me-2">🇮🇳</span> Malayalam (മലയാളം)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('pa'); return false;"><span class="me-2">🇮🇳</span> Punjabi (ਪੰਜਾਬੀ)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('or'); return false;"><span class="me-2">🇮🇳</span> Odia (ଓଡ଼ିଆ)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('as'); return false;"><span class="me-2">🇮🇳</span> Assamese (অসমীয়া)</a></li>
+                        <li><a class="dropdown-item py-2" href="#" onclick="setWebsiteLanguage('ur'); return false;"><span class="me-2">🇮🇳</span> Urdu (اردو)</a></li>
+                    </ul>
+                </div>
+
+                <!-- User Profile & Top Bar Logout Button -->
+                <div class="d-flex align-items-center gap-3">
+                    <div class="user-profile notranslate" translate="no">
+                        <div class="user-avatar notranslate" translate="no">
+                            {{ request.user.username|slice:":1"|upper }}
+                        </div>
+                        <span class="fw-semibold text-dark notranslate" translate="no">{{ request.user.username }}</span>
+                    </div>
+
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm px-3 py-2 rounded-3 d-flex align-items-center gap-2 shadow-sm" title="Logout from website">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="fw-semibold">Logout</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Django Session Messages -->
+        {% if messages %}
+        <div class="container-fluid px-0 mb-4 animated-fade">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show glass-card border-1 shadow-sm" role="alert">
+                <div class="d-flex align-items-center gap-2">
+                    {% if message.tags == 'success' %}
+                    <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                    {% elif message.tags == 'error' %}
+                    <i class="fa-solid fa-circle-exclamation text-danger fs-5"></i>
+                    {% else %}
+                    <i class="fa-solid fa-circle-info text-info fs-5"></i>
+                    {% endif %}
+                    <div>{{ message }}</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Page Specific Content -->
+        <main class="animated-fade">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+    // ─── Sidebar: fully collapsible on desktop AND mobile ───────────────────────
+    const sidebar      = document.getElementById('sidebar');
+    const mainWrapper  = document.getElementById('main-wrapper');
+    const toggleBtn    = document.getElementById('sidebar-toggle');
+
+    function defaultOpen() { return window.innerWidth > 991; }
+    let sidebarOpen = localStorage.getItem('agrisense_sidebar') !== null
+        ? localStorage.getItem('agrisense_sidebar') === 'open'
+        : defaultOpen();
+
+    function applySidebarState(animate) {
+        if (!animate) sidebar.style.transition = 'none';
+        if (sidebarOpen) {
+            sidebar.classList.remove('collapsed');
+            mainWrapper.classList.remove('expanded');
+        } else {
+            sidebar.classList.add('collapsed');
+            mainWrapper.classList.add('expanded');
+        }
+        if (!animate) setTimeout(() => sidebar.style.transition = '', 50);
+    }
+
+    applySidebarState(false);
+
+    function toggleSidebar() {
+        sidebarOpen = !sidebarOpen;
+        localStorage.setItem('agrisense_sidebar', sidebarOpen ? 'open' : 'closed');
+        applySidebarState(true);
+    }
+
+    if (toggleBtn) toggleBtn.addEventListener('click', toggleSidebar);
+
+    document.addEventListener('click', function (e) {
+        if (window.innerWidth <= 991 && sidebarOpen) {
+            if (sidebar && toggleBtn && !sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+                sidebarOpen = false;
+                localStorage.setItem('agrisense_sidebar', 'closed');
+                applySidebarState(true);
+            }
+        }
+    });
+
+    // ─── Google Translate & Indian Language Switcher Engine ───────────────────────
+    const LANG_NAMES = {
+        'en': 'English',
+        'hi': 'Hindi (हिंदी)',
+        'gu': 'Gujarati (ગુજરાતી)',
+        'mr': 'Marathi (मराठी)',
+        'bn': 'Bengali (বাংলা)',
+        'ta': 'Tamil (தமிழ்)',
+        'te': 'Telugu (తెలుగు)',
+        'kn': 'Kannada (ಕನ್ನಡ)',
+        'ml': 'Malayalam (മലയാളം)',
+        'pa': 'Punjabi (ਪੰਜਾਬੀ)',
+        'or': 'Odia (ଓଡ଼ିଆ)',
+        'as': 'Assamese (অসমীয়া)',
+        'ur': 'Urdu (اردو)'
+    };
+
+    function setWebsiteLanguage(langCode) {
+        const domain = window.location.hostname;
+        document.cookie = "googtrans=/en/" + langCode + "; path=/; domain=" + domain;
+        document.cookie = "googtrans=/en/" + langCode + "; path=/";
+
+        localStorage.setItem('agrisense_lang', langCode);
+
+        const select = document.querySelector('.goog-te-combo');
+        if (select) {
+            select.value = langCode;
+            select.dispatchEvent(new Event('change'));
+        } else {
+            location.reload();
+        }
+
+        const label = document.getElementById('baseLangLabel');
+        if (label && LANG_NAMES[langCode]) {
+            label.textContent = LANG_NAMES[langCode];
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedLang = localStorage.getItem('agrisense_lang');
+        if (savedLang && LANG_NAMES[savedLang]) {
+            const label = document.getElementById('baseLangLabel');
+            if (label) label.textContent = LANG_NAMES[savedLang];
+        }
+    });
+
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,hi,gu,mr,bn,ta,te,kn,ml,pa,or,as,ur',
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+
+    // ─── Instant Navigation Engine for Zero Translation Delay ──────────────────
+    function setupFastSidebarNavigation() {
+        document.body.addEventListener('click', function(e) {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.includes('logout') || link.getAttribute('target') === '_blank') return;
+            
+            // Only handle internal URLs belonging to this app
+            const urlObj = new URL(href, window.location.origin);
+            if (urlObj.origin !== window.location.origin) return;
+            
+            e.preventDefault();
+            if (window.location.pathname === urlObj.pathname + urlObj.search) return;
+            loadPageSmoothly(urlObj.pathname + urlObj.search);
+        });
+    }
+
+    async function loadPageSmoothly(url) {
+        const main = document.querySelector('main');
+        if (!main) { window.location.href = url; return; }
+        
+        main.style.opacity = '0.4';
+        main.style.transition = 'opacity 0.12s ease';
+        
+        try {
+            const response = await fetch(url);
+            if (!response.ok) { window.location.href = url; return; }
+            const htmlText = await response.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+            
+            const newMain = doc.querySelector('main');
+            const newTitle = doc.querySelector('h4.text-success-emphasis');
+            
+            if (newMain) {
+                main.innerHTML = newMain.innerHTML;
+                if (newTitle) {
+                    const currentTitle = document.querySelector('h4.text-success-emphasis');
+                    if (currentTitle) currentTitle.innerHTML = newTitle.innerHTML;
+                }
+                
+                window.history.pushState({ url: url }, '', url);
+                
+                // Update sidebar active link state
+                document.querySelectorAll('.sidebar-link').forEach(l => {
+                    l.classList.remove('active');
+                    if (l.getAttribute('href') === url) l.classList.add('active');
+                });
+
+                // Re-execute scripts embedded in new page content
+                const scripts = newMain.querySelectorAll('script');
+                scripts.forEach(s => {
+                    const newScript = document.createElement('script');
+                    if (s.src) newScript.src = s.src;
+                    else newScript.textContent = s.textContent;
+                    document.body.appendChild(newScript);
+                });
+                
+                // Toggle language option visibility — show ONLY on dashboard
+                const langContainer = document.getElementById('baseLangDropdownContainer');
+                if (langContainer) {
+                    const isDashboard = url === '/dashboard/' || url === '/dashboard' || url.endsWith('/dashboard/');
+                    langContainer.style.display = isDashboard ? 'block' : 'none';
+                }
+
+                // Instantly re-apply active language translation to the newly rendered DOM
+                const currentLang = localStorage.getItem('agrisense_lang') || 'en';
+                if (currentLang !== 'en') {
+                    const select = document.querySelector('.goog-te-combo');
+                    if (select) {
+                        select.value = currentLang;
+                        select.dispatchEvent(new Event('change'));
+                    }
+                }
+            } else {
+                window.location.href = url;
+            }
+        } catch (err) {
+            window.location.href = url;
+        } finally {
+            main.style.opacity = '1';
+        }
+    }
+
+    window.addEventListener('popstate', (e) => {
+        if (e.state && e.state.url) {
+            loadPageSmoothly(e.state.url);
+        } else {
+            window.location.reload();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', setupFastSidebarNavigation);
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

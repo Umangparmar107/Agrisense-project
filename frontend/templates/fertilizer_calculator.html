@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block page_title %}NPK Fertilizer Bag Calculator{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="row g-4">
+        
+        <!-- Left: Input Form -->
+        <div class="col-lg-5">
+            <div class="card glass-card border-0 p-4 h-100">
+                <h5 class="fw-bold text-success-emphasis mb-3">
+                    <i class="fa-solid fa-calculator me-2 text-success"></i>NPK Fertilizer Bag Calculator
+                </h5>
+                <p class="text-muted small">Select your crop and enter land size. Our calculator determines the exact count of <b>50kg bags of Urea, DAP, and MOP</b> required for optimal yield without wastage.</p>
+                
+                <form method="POST" action="{% url 'fertilizer_calculator' %}" id="fertilizerForm">
+                    {% csrf_token %}
+                    
+                    <!-- Crop Selection -->
+                    <div class="mb-3">
+                        <label for="cropSelect" class="form-label fw-semibold text-muted small">1. Select Target Crop</label>
+                        <select class="form-select" id="cropSelect" name="crop" required>
+                            <option value="Rice" {% if inputs and inputs.crop == "Rice" %}selected{% endif %}>Rice</option>
+                            <option value="Wheat" {% if inputs and inputs.crop == "Wheat" %}selected{% endif %}>Wheat</option>
+                            <option value="Maize" {% if inputs and inputs.crop == "Maize" %}selected{% endif %}>Maize</option>
+                            <option value="Cotton" {% if inputs and inputs.crop == "Cotton" %}selected{% endif %}>Cotton</option>
+                            <option value="Sugarcane" {% if inputs and inputs.crop == "Sugarcane" %}selected{% endif %}>Sugarcane</option>
+                            <option value="Mustard" {% if inputs and inputs.crop == "Mustard" %}selected{% endif %}>Mustard</option>
+                            <option value="Potato" {% if inputs and inputs.crop == "Potato" %}selected{% endif %}>Potato</option>
+                            <option value="Tomato" {% if inputs and inputs.crop == "Tomato" %}selected{% endif %}>Tomato</option>
+                            <option value="Chickpea" {% if inputs and inputs.crop == "Chickpea" %}selected{% endif %}>Chickpea</option>
+                            <option value="Groundnuts" {% if inputs and inputs.crop == "Groundnuts" %}selected{% endif %}>Groundnuts</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Land Area Input -->
+                    <div class="row g-2 mb-4">
+                        <div class="col-7">
+                            <label for="land_size" class="form-label fw-semibold text-muted small">2. Land Size</label>
+                            <input type="number" step="0.1" min="0.1" max="500" class="form-control" id="land_size" name="land_size" value="{% if inputs %}{{ inputs.land_size }}{% else %}2.0{% endif %}" required>
+                        </div>
+                        <div class="col-5">
+                            <label for="land_unit" class="form-label fw-semibold text-muted small">Unit</label>
+                            <select class="form-select" id="land_unit" name="land_unit">
+                                <option value="Acres" {% if inputs and inputs.land_unit == "Acres" %}selected{% endif %}>Acres</option>
+                                <option value="Bighas" {% if inputs and inputs.land_unit == "Bighas" %}selected{% endif %}>Bighas</option>
+                                <option value="Hectares" {% if inputs and inputs.land_unit == "Hectares" %}selected{% endif %}>Hectares</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-3 d-flex align-items-center justify-content-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Calculate Fertilizer Bags</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Right: Results -->
+        <div class="col-lg-7">
+            {% if results %}
+            <div class="card glass-card border-0 p-4">
+                <div class="mb-3">
+                    <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill fw-bold mb-1">Calculation Complete</span>
+                    <h4 class="fw-bold mb-0 text-success-emphasis" id="speechTargetTitle">Fertilizer Recommendation for {{ inputs.crop }}</h4>
+                    <small class="text-muted">Land Area: {{ inputs.land_size }} {{ inputs.land_unit }} (≈ {{ results.hectares }} Hectares)</small>
+                </div>
+                
+                <div id="fertResults">
+                    <div class="row g-3 mb-4">
+                        <!-- Urea Card -->
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-4 bg-white border border-success-subtle shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-box text-success fs-3 mb-2"></i>
+                                <h6 class="fw-bold text-muted mb-1">Urea (46% N)</h6>
+                                <div class="fs-2 fw-bold text-success">{{ results.urea_bags }} <span class="fs-6 fw-normal">Bags</span></div>
+                                <small class="text-muted">({{ results.urea_kg }} kg total)</small>
+                            </div>
+                        </div>
+                        <!-- DAP Card -->
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-4 bg-white border border-warning-subtle shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-box text-warning fs-3 mb-2"></i>
+                                <h6 class="fw-bold text-muted mb-1">DAP (18-46-0)</h6>
+                                <div class="fs-2 fw-bold text-warning-emphasis">{{ results.dap_bags }} <span class="fs-6 fw-normal">Bags</span></div>
+                                <small class="text-muted">({{ results.dap_kg }} kg total)</small>
+                            </div>
+                        </div>
+                        <!-- MOP Card -->
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-4 bg-white border border-info-subtle shadow-sm h-100 text-center">
+                                <i class="fa-solid fa-box text-primary fs-3 mb-2"></i>
+                                <h6 class="fw-bold text-muted mb-1">MOP (Potash - 60% K)</h6>
+                                <div class="fs-2 fw-bold text-primary">{{ results.mop_bags }} <span class="fs-6 fw-normal">Bags</span></div>
+                                <small class="text-muted">({{ results.mop_kg }} kg total)</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Application Schedule Table -->
+                    <h6 class="fw-bold text-success-emphasis mb-2"><i class="fa-solid fa-calendar-check me-2 text-success"></i>Application Timing Schedule</h6>
+                    <div class="table-responsive bg-white rounded-3 border mb-3">
+                        <table class="table table-hover align-middle mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Growth Stage</th>
+                                    <th>DAP</th>
+                                    <th>MOP (Potash)</th>
+                                    <th>Urea</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in results.schedule %}
+                                <tr>
+                                    <td class="fw-semibold text-dark">{{ row.stage }}</td>
+                                    <td class="text-muted">{{ row.dap }}</td>
+                                    <td class="text-muted">{{ row.mop }}</td>
+                                    <td class="fw-bold text-success">{{ row.urea }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Farmer Tips -->
+                    <div class="p-3 rounded-3 bg-success-subtle border border-success text-success-emphasis small">
+                        <i class="fa-solid fa-lightbulb me-1"></i><b>Farmer Tip:</b> Apply all DAP and MOP along with 50% Urea as a basal dose at the time of sowing. Split the remaining Urea into two top-dressing doses during first irrigation and flowering stage.
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="card glass-card border-0 p-5 h-100 text-center d-flex flex-column align-items-center justify-content-center">
+                <i class="fa-solid fa-flask-vial text-success mb-3" style="font-size: 3.5rem;"></i>
+                <h5 class="fw-bold">Calculate Your Fertilizer Needs</h5>
+                <p class="text-muted small mb-0" style="max-width: 380px;">Select your crop and land size on the left to receive accurate Urea, DAP, and MOP bag requirements based on Indian ICAR standards.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

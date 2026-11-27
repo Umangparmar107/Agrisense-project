@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block page_title %}AI Support Chatbot{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="card glass-card border-0 p-4 chat-container">
+        
+        <!-- Chat Header Info -->
+        <div class="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="widget-icon" style="width: 50px; height: 50px; font-size: 1.8rem;">
+                    <i class="fa-solid fa-robot text-success"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0 text-success-emphasis"><span class="notranslate" translate="no">Agrisense</span> Assistant</h5>
+                    <span class="small text-muted"><i class="fa-solid fa-circle text-success me-1" style="font-size: 0.6rem;"></i>Online | Agriculture Expert</span>
+                </div>
+            </div>
+            <button class="btn btn-sm btn-outline-danger" id="clearChatBtn">
+                <i class="fa-solid fa-trash me-1"></i>Clear Chat
+            </button>
+        </div>
+        
+        <!-- Messages Window -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- Bot message -->
+            <div class="chat-bubble bot">
+                <strong>Hello {{ request.user.username }}!</strong> I am your <span class="notranslate" translate="no">Agrisense</span> virtual assistant. 🌾
+                <br><br>
+                You can ask me questions about:
+                <ul>
+                    <li>Crop cultivation requirements (e.g., <em>"Tell me about Rice"</em>)</li>
+                    <li>Plant diseases and treatments (e.g., <em>"How to cure Tomato Late Blight?"</em>)</li>
+                    <li>Soil NPK parameters and fertilizer applications</li>
+                </ul>
+                How can I assist you with your fields today?
+            </div>
+        </div>
+        
+        <!-- Bottom Input Form -->
+        <form id="chatForm" class="d-flex gap-2">
+            {% csrf_token %}
+            <input type="text" class="form-control" id="chatInput" name="message" placeholder="Ask a question about crop growth, soil health, or diseases..." required autocomplete="off">
+            <button type="submit" class="btn btn-primary px-4 d-flex align-items-center gap-2" id="sendBtn">
+                <span>Send</span>
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+        
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+    const clearChatBtn = document.getElementById('clearChatBtn');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // Handle user sending a message
+    chatForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const messageText = chatInput.value.strip ? chatInput.value.strip() : chatInput.value.trim();
+        if (!messageText) return;
+        
+        // Append user bubble
+        appendBubble(messageText, 'user');
+        chatInput.value = '';
+        
+        // Append dynamic typing placeholder for AI feel
+        const typingId = appendTypingIndicator();
+        scrollToBottom();
+        
+        // Disable input while waiting
+        chatInput.disabled = true;
+        sendBtn.disabled = true;
+        
+        // AJAX Post Request
+        const formData = new FormData();
+        formData.append('message', messageText);
+        
+        // Add artificial delay (700ms) for realistic response timing
+        setTimeout(() => {
+            fetch("{% url 'chatbot' %}", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                removeTypingIndicator(typingId);
+                chatInput.disabled = false;
+                sendBtn.disabled = false;
+                chatInput.focus();
+                
+                if (data.status === 'success') {
+                    appendBubble(data.reply, 'bot');
+                } else {
+                    appendBubble("Oops, I encountered a communication error. Please try asking again.", 'bot');
+                }
+                scrollToBottom();
+            })
+            .catch(error => {
+                removeTypingIndicator(typingId);
+                chatInput.disabled = false;
+                sendBtn.disabled = false;
+                appendBubble("It looks like my servers are currently offline. Please verify your connection.", 'bot');
+                scrollToBottom();
+                console.error("Chatbot Error:", error);
+            });
+        }, 700);
+    });
+
+    // Helper to format reply strings (supports markdown bold and linebreaks)
+    function formatMessageText(text) {
+        let formatted = text
+            .replace(/\n/g, '<br>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>');
+        return formatted;
+    }
+
+    // Append standard message bubble
+    function appendBubble(text, sender) {
+        const bubble = document.createElement('div');
+        bubble.className = `chat-bubble ${sender} animated-fade`;
+        bubble.innerHTML = formatMessageText(text);
+        chatMessages.appendChild(bubble);
+    }
+
+    // Append typing indicator
+    function appendTypingIndicator() {
+        const id = 'typing_' + Date.now();
+        const bubble = document.createElement('div');
+        bubble.className = `chat-bubble bot animated-fade`;
+        bubble.id = id;
+        bubble.innerHTML = `
+            <div class="d-flex align-items-center gap-1 py-1">
+                <span class="spinner-grow spinner-grow-sm text-success" role="status"></span>
+                <span class="spinner-grow spinner-grow-sm text-success" role="status" style="animation-delay: 0.15s"></span>
+                <span class="spinner-grow spinner-grow-sm text-success" role="status" style="animation-delay: 0.3s"></span>
+            </div>
+        `;
+        chatMessages.appendChild(bubble);
+        return id;
+    }
+
+    function removeTypingIndicator(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+    }
+
+    function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Clear messages
+    clearChatBtn.addEventListener('click', function() {
+        chatMessages.innerHTML = `
+            <div class="chat-bubble bot animated-fade">
+                <strong>History Cleared.</strong> How can I help you with your crops now?
+            </div>
+        `;
+    });
+</script>
+{% endblock %}

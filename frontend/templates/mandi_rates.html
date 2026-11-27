@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Live Crop Rates & MSP Benchmark{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cat-btn {
+        border-radius: 50px !important;
+        padding: 6px 18px !important;
+        font-weight: 600 !important;
+        font-size: 0.85rem !important;
+        background: #ffffff !important;
+        border: 1.5px solid rgba(25, 135, 84, 0.25) !important;
+        color: #2b3b32 !important;
+        transition: all 0.2s ease !important;
+        cursor: pointer !important;
+    }
+    .cat-btn:hover {
+        border-color: #198754 !important;
+        background: rgba(25, 135, 84, 0.08) !important;
+        color: #198754 !important;
+    }
+    .cat-btn.active {
+        background: linear-gradient(135deg, #093c24, #198754) !important;
+        color: #ffffff !important;
+        border-color: transparent !important;
+        box-shadow: 0 4px 10px rgba(25, 135, 84, 0.25) !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0" id="mandiContainer">
+
+    <!-- Header Banner -->
+    <div class="card glass-card border-0 p-4 mb-4" style="background: linear-gradient(135deg, #093c24 0%, #157347 100%);">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <span class="badge bg-warning px-3 py-1 rounded-pill fw-bold mb-2 text-dark">Market Price Intelligence</span>
+                <h3 class="fw-bold text-white mb-1">Live Crop Rates & MSP Benchmark</h3>
+                <p class="text-white-50 small mb-0">
+                    Government Minimum Support Prices (MSP 2024-25) and APMC modal market rate benchmarks for all major Indian crops.
+                    Prices per Quintal unless noted.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="mandi-stats-bar mb-4">
+        <div class="mandi-stat-pill">
+            <i class="fa-solid fa-seedling text-success"></i>
+            <span>Total Crops: <span class="stat-num">{{ msp_data|length }}</span></span>
+        </div>
+        <div class="mandi-stat-pill">
+            <i class="fa-solid fa-tag text-success"></i>
+            <span>MSP Covered: <span class="stat-num">{{ msp_data|length }}</span></span>
+        </div>
+        <div class="mandi-stat-pill">
+            <i class="fa-solid fa-arrow-trend-up text-success"></i>
+            <span>Trending Up: <span class="stat-num" id="countUp">—</span></span>
+        </div>
+        <div class="mandi-stat-pill">
+            <i class="fa-solid fa-calendar text-success"></i>
+            <span>Season: <span class="stat-num">Kharif / Rabi 2024-25</span></span>
+        </div>
+    </div>
+
+    <!-- Search Bar with Dedicated Search Button -->
+    <div class="card glass-card border-0 p-3 mb-4">
+        <div class="row align-items-center g-3">
+            <div class="col-md-8 col-lg-7">
+                <div class="input-group shadow-sm rounded-pill overflow-hidden border">
+                    <span class="input-group-text bg-white border-0 ps-3 text-success">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="mandiSearch" class="form-control border-0 py-2" placeholder="Search crop by name (e.g. Rice, Mango, Tomato)...">
+                    <button class="btn btn-success px-4 fw-bold d-flex align-items-center gap-2" id="mandiSearchBtn" type="button">
+                        <i class="fa-solid fa-search"></i>
+                        <span>Search</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-5 text-md-end">
+                <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill fw-bold">
+                    <i class="fa-solid fa-filter me-1"></i> Showing: <span id="showingCount" class="fs-6">{{ msp_data|length }}</span> crops
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Filter Buttons -->
+    <div class="mb-4">
+        <label class="fw-semibold text-muted small mb-2 d-block"><i class="fa-solid fa-layer-group me-1 text-success"></i>Filter by Category:</label>
+        <div class="d-flex gap-2 flex-wrap" id="catTabs">
+            <button type="button" class="btn btn-sm cat-btn active" data-cat="all">
+                🌾 All Crops
+            </button>
+            {% for cat in categories %}
+            <button type="button" class="btn btn-sm cat-btn" data-cat="{{ cat }}">
+                {% if cat == 'Cereals' %}🌾{% elif cat == 'Pulses' %}🫘{% elif cat == 'Cash Crops' %}💰{% elif cat == 'Oilseeds' %}🫙{% elif cat == 'Plantation' %}🌿{% elif cat == 'Fruits' %}🍎{% elif cat == 'Vegetables' %}🥕{% elif cat == 'Spices' %}🌶️{% endif %}
+                {{ cat }}
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Crop Rate Cards Grid -->
+    <div class="row g-3" id="mandiGrid">
+        {% for item in msp_data %}
+        <div class="col-12 col-md-6 col-xl-4 mandi-col" data-cat="{{ item.category }}" data-crop="{{ item.crop|lower }}">
+            <div class="mandi-card p-3 rounded-4 bg-white border border-success-subtle shadow-sm h-100 position-relative">
+                <!-- Header: Icon + Name + Category + Trend -->
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="crop-icon-wrap flex-shrink-0" style="width:42px; height:42px; border-radius:12px; background:rgba(25,135,84,0.1); display:flex; align-items:center; justify-content:center; color:#198754; font-size:1.1rem;">
+                            <i class="fa-solid {{ item.icon }}"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0" style="font-size:1.05rem;">{{ item.crop }}</h6>
+                            <span class="badge bg-light text-muted border px-2 py-0" style="font-size:0.75rem;">{{ item.category }}</span>
+                        </div>
+                    </div>
+                    <div class="badge {% if item.status == 'up' %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %} px-2 py-1 rounded-pill fw-bold" style="font-size:0.8rem;">
+                        <i class="fa-solid {% if item.status == 'up' %}fa-arrow-trend-up{% else %}fa-arrow-trend-down{% endif %} me-1"></i>
+                        {{ item.trend }}
+                    </div>
+                </div>
+
+                <!-- MSP Box -->
+                <div class="p-2 px-3 rounded-3 mb-2" style="background: linear-gradient(135deg, rgba(9,60,36,0.04), rgba(32,201,151,0.06)); border: 1px solid rgba(21,115,71,0.12);">
+                    <div class="text-uppercase text-muted fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Govt. MSP Benchmark</div>
+                    <div class="fs-5 fw-bold text-success-emphasis">{{ item.msp }}</div>
+                </div>
+
+                <!-- Market / Mandi Range -->
+                <div class="d-flex align-items-center justify-content-between small px-1 pt-1">
+                    <span class="text-muted fw-semibold"><i class="fa-solid fa-store me-1 text-success"></i>Market Range:</span>
+                    <span class="fw-bold text-success">{{ item.mandi_range }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- No Results -->
+    <div id="noResults" class="text-center py-5" style="display: none;">
+        <i class="fa-solid fa-seedling fs-1 text-success opacity-50 mb-3 d-block"></i>
+        <h5 class="fw-semibold">No crops found</h5>
+        <p class="text-muted small">Try a different search term or category filter.</p>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="mandi-disclaimer mt-4 p-3 rounded-3 bg-light border text-muted small">
+        <i class="fa-solid fa-circle-info text-success me-1"></i>
+        <strong>Disclaimer:</strong> MSP values are based on Government of India announcements for Kharif/Rabi 2024-25.
+        Market ranges are indicative APMC benchmark rates and may vary by region and market date.
+        "Benchmark Rate" indicates crops without official MSP — market rates apply.
+        Always verify current prices with your nearest APMC mandi or eNAM portal.
+    </div>
+
+</div>
+
+<script>
+(function() {
+    function initMandiRatesEngine() {
+        const searchInput = document.getElementById('mandiSearch');
+        const searchBtn = document.getElementById('mandiSearchBtn');
+        const catButtons = document.querySelectorAll('.cat-btn');
+        const cards = document.querySelectorAll('.mandi-col');
+        const countEl = document.getElementById('showingCount');
+        const noResult = document.getElementById('noResults');
+        const countUp = document.getElementById('countUp');
+
+        if (!cards.length) return;
+
+        let activeCategory = 'all';
+
+        const upCount = document.querySelectorAll('.bg-success-subtle').length;
+        if (countUp) countUp.textContent = upCount > 0 ? '+' + upCount : '—';
+
+        function filterRates() {
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cropName = (card.getAttribute('data-crop') || '').toLowerCase();
+                const cropCat = (card.getAttribute('data-cat') || '').toLowerCase();
+                const textContent = card.textContent.toLowerCase();
+
+                const matchesCat = (activeCategory === 'all') || (cropCat === activeCategory.toLowerCase());
+                const matchesSearch = !query || cropName.includes(query) || cropCat.includes(query) || textContent.includes(query);
+
+                if (matchesCat && matchesSearch) {
+                    card.style.setProperty('display', '', 'important');
+                    visibleCount++;
+                } else {
+                    card.style.setProperty('display', 'none', 'important');
+                }
+            });
+
+            if (countEl) countEl.textContent = visibleCount;
+            if (noResult) {
+                noResult.style.display = (visibleCount === 0) ? 'block' : 'none';
+            }
+        }
+
+        // Category button click handling
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                catButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                activeCategory = this.getAttribute('data-cat') || 'all';
+                filterRates();
+            });
+        });
+
+        // Search trigger handlers
+        if (searchInput) {
+            searchInput.addEventListener('input', filterRates);
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') filterRates();
+            });
+        }
+
+        if (searchBtn) {
+            searchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                filterRates();
+            });
+        }
+
+        // Initial filter run
+        filterRates();
+    }
+
+    initMandiRatesEngine();
+    setTimeout(initMandiRatesEngine, 150);
+})();
+</script>
+{% endblock %}

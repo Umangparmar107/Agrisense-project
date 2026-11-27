@@ -1,0 +1,505 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Crop Disease Identifier{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="row g-4">
+        
+        <!-- Left Side: Interactive Upload & Diagnoser Form -->
+        <div class="col-lg-5">
+            <div class="card glass-card border-0 p-4 h-100">
+                <h5 class="fw-bold text-success-emphasis mb-3">
+                    <i class="fa-solid fa-virus-slash me-2 text-success"></i>Diagnostic Scan Form
+                </h5>
+                <p class="text-muted small">Select your crop, pick the observed symptoms on leaves or stems, and optionally upload a plant photo to run the AI engine.</p>
+                
+                <form id="diagnoseForm">
+                    {% csrf_token %}
+                    
+                    <!-- Crop Type -->
+                    <div class="mb-3">
+                        <label for="cropSelect" class="form-label fw-semibold text-muted">1. Select Crop Type</label>
+                        <select class="form-select" id="cropSelect" name="crop" required>
+<option value="" disabled selected>-- Select a Crop --</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Barley">Barley</option>
+                            <option value="Pearl Millet">Pearl Millet</option>
+                            <option value="Sorghum">Sorghum</option>
+                            <option value="Finger Millet">Finger Millet</option>
+                            <option value="Oats">Oats</option>
+                            <option value="Chickpea">Chickpea</option>
+                            <option value="Pigeon Pea">Pigeon Pea</option>
+                            <option value="Lentil">Lentil</option>
+                            <option value="Green Gram">Green Gram</option>
+                            <option value="Black Gram">Black Gram</option>
+                            <option value="Kidney Beans">Kidney Beans</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                            <option value="Jute">Jute</option>
+                            <option value="Tobacco">Tobacco</option>
+                            <option value="Rubber">Rubber</option>
+                            <option value="Groundnuts">Groundnuts</option>
+                            <option value="Mustard">Mustard</option>
+                            <option value="Soybeans">Soybeans</option>
+                            <option value="Sunflower">Sunflower</option>
+                            <option value="Sesame">Sesame</option>
+                            <option value="Castor">Castor</option>
+                            <option value="Safflower">Safflower</option>
+                            <option value="Coffee">Coffee</option>
+                            <option value="Tea">Tea</option>
+                            <option value="Coconut">Coconut</option>
+                            <option value="Cashew">Cashew</option>
+                            <option value="Mango">Mango</option>
+                            <option value="Banana">Banana</option>
+                            <option value="Orange">Orange</option>
+                            <option value="Apple">Apple</option>
+                            <option value="Grapes">Grapes</option>
+                            <option value="Pomegranate">Pomegranate</option>
+                            <option value="Papaya">Papaya</option>
+                            <option value="Watermelon">Watermelon</option>
+                            <option value="Guava">Guava</option>
+                            <option value="Pineapple">Pineapple</option>
+                            <option value="Jackfruit">Jackfruit</option>
+                            <option value="Litchi">Litchi</option>
+                            <option value="Lemon">Lemon</option>
+                            <option value="Potato">Potato</option>
+                            <option value="Tomato">Tomato</option>
+                            <option value="Onion">Onion</option>
+                            <option value="Cauliflower">Cauliflower</option>
+                            <option value="Cabbage">Cabbage</option>
+                            <option value="Brinjal">Brinjal</option>
+                            <option value="Lady Finger">Lady Finger</option>
+                            <option value="Chilli">Chilli</option>
+                            <option value="Pumpkin">Pumpkin</option>
+                            <option value="Black Pepper">Black Pepper</option>
+                            <option value="Cardamom">Cardamom</option>
+                            <option value="Ginger">Ginger</option>
+                            <option value="Turmeric">Turmeric</option>
+                            <option value="Garlic">Garlic</option>
+                            <option value="Coriander">Coriander</option>
+                            <option value="Cumin">Cumin</option>
+                            <option value="Fenugreek">Fenugreek</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Photo Upload -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-muted">2. Upload Leaf/Stem Image (Optional)</label>
+                        <!-- Hidden file input — triggered by JS click on dropZone -->
+                        <input type="file" id="fileInput" name="image" accept="image/*" class="d-none">
+                        <!-- Clickable drop zone -->
+                        <div class="border border-success-subtle rounded-3 p-4 text-center bg-white"
+                             id="dropZone"
+                             style="border-style: dashed !important; border-width: 2px !important; cursor: pointer; transition: background 0.2s;"
+                             tabindex="0"
+                             role="button"
+                             aria-label="Upload plant image">
+                            <div id="uploadPrompt">
+                                <i class="fa-solid fa-cloud-arrow-up text-success fs-2 mb-2"></i>
+                                <p class="mb-1 fw-semibold small">Drag &amp; Drop Image or Click to Browse</p>
+                                <p class="text-muted mb-0" style="font-size: 0.75rem;">Supports JPG, PNG (Max 5MB)</p>
+                            </div>
+                            <div id="imagePreviewContainer" class="d-none">
+                                <img id="imagePreview" class="img-fluid rounded-3" style="max-height: 150px; object-fit: contain;" alt="Preview">
+                                <br>
+                                <button type="button" class="btn btn-sm btn-outline-danger mt-2" id="removeImageBtn">
+                                    <i class="fa-solid fa-trash me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Symptoms Selection (Dynamic depending on Crop selected) -->
+                    <div class="mb-4 d-none" id="symptomsSection">
+                        <label class="form-label fw-semibold text-muted mb-2">3. Select Observed Symptoms</label>
+                        <div class="bg-white p-3 rounded-3 border" style="max-height: 250px; overflow-y: auto;">
+                            <div id="symptomsList">
+                                <!-- Dynamically populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary w-100 py-3 d-flex align-items-center justify-content-center gap-2" id="submitBtn" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Run AI Diagnostics</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Right Side: AI Diagnostic Results Screen -->
+        <div class="col-lg-7">
+            <!-- Initial State placeholder -->
+            <div class="card glass-card border-0 p-5 h-100 text-center d-flex flex-column align-items-center justify-content-center" id="resultsPlaceholder">
+                <div class="widget-icon mb-4" style="width: 80px; height: 80px; font-size: 3rem;">
+                    <i class="fa-solid fa-robot text-success"></i>
+                </div>
+                <h4 class="fw-bold">AI Diagnostics Engine</h4>
+                <p class="text-muted" style="max-width: 420px;">Fill out the diagnostic form and click "Run AI Diagnostics". The system will match symptoms against agricultural disease databases.</p>
+            </div>
+            
+            <!-- Loading Spinner State -->
+            <div class="card glass-card border-0 p-5 h-100 text-center d-flex flex-column align-items-center justify-content-center d-none" id="loadingState">
+                <div class="spinner-border text-success mb-4" role="status" style="width: 3.5rem; height: 3.5rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5 class="fw-bold">Analyzing Symptoms...</h5>
+                <p class="text-muted">Scanning database, cross-referencing markers, and formulating remedies...</p>
+            </div>
+            
+            <!-- Result State -->
+            <div class="card glass-card border-0 p-4 h-100 d-none" id="resultContainer">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold mb-2" id="resultSeverity">Disease Detected</span>
+                        <h3 class="fw-bold mb-1 text-success-emphasis" id="resultDisease">Late Blight</h3>
+                        <p class="text-muted italic mb-0 fs-6"><i class="fa-solid fa-dna me-2"></i>Scientific Name: <span class="fw-semibold text-dark" id="resultScientific">Phytophthora infestans</span></p>
+                    </div>
+                    <div class="text-end">
+                        <div class="fs-1 fw-bold text-success" id="resultScore">85%</div>
+                        <span class="small text-muted fw-semibold d-block mb-1">Match Score</span>
+                    </div>
+                </div>
+                
+                <!-- Description -->
+                <div class="bg-white p-3 rounded-3 border mb-4">
+                    <h6 class="fw-bold text-success-emphasis"><i class="fa-solid fa-info-circle me-2"></i>Disease Description</h6>
+                    <p class="text-muted mb-0 small leading-relaxed" id="resultDescription">Description goes here...</p>
+                </div>
+                
+                <!-- Solutions Tab Navigation -->
+                <ul class="nav nav-tabs border-bottom mb-3" id="solutionTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-bold" id="organic-tab" data-bs-toggle="tab" data-bs-target="#organic" type="button" role="tab" aria-controls="organic" aria-selected="true">
+                            <i class="fa-solid fa-leaf text-success me-1"></i>Organic Cures
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold" id="chemical-tab" data-bs-toggle="tab" data-bs-target="#chemical" type="button" role="tab" aria-controls="chemical" aria-selected="false">
+                            <i class="fa-solid fa-flask text-danger me-1"></i>Chemical Action
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold" id="prevention-tab" data-bs-toggle="tab" data-bs-target="#prevention" type="button" role="tab" aria-controls="prevention" aria-selected="false">
+                            <i class="fa-solid fa-shield-halved text-primary me-1"></i>Prevention
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Solutions Content -->
+                <div class="tab-content flex-grow-1" id="solutionTabsContent">
+                    <!-- Organic -->
+                    <div class="tab-pane fade show active" id="organic" role="tabpanel" aria-labelledby="organic-tab">
+                        <div class="p-2">
+                            <ul class="list-group list-group-flush small" id="organicList">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Chemical -->
+                    <div class="tab-pane fade" id="chemical" role="tabpanel" aria-labelledby="chemical-tab">
+                        <div class="p-2">
+                            <ul class="list-group list-group-flush small" id="chemicalList">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Prevention -->
+                    <div class="tab-pane fade" id="prevention" role="tabpanel" aria-labelledby="prevention-tab">
+                        <div class="p-2">
+                            <ul class="list-group list-group-flush small" id="preventionList">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="mt-4 pt-3 border-top d-flex gap-2">
+                    <button class="btn btn-primary flex-grow-1" id="resetBtn">
+                        <i class="fa-solid fa-rotate-left me-2"></i>New Diagnosis
+                    </button>
+                    <a href="{% url 'disease_history' %}" class="btn btn-outline-success">
+                        <i class="fa-solid fa-clock-rotate-left me-1"></i>View History
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ── Symptoms dictionary ────────────────────────────────────────────────
+    const cropSymptoms = {
+        "Rice": ["Spindle-shaped lesions", "Grayish center with brown margin", "Rotting panicle neck", "Water-soaked streaks", "Wavy leaf margins", "Bacterial ooze", "Oval brown spots"],
+        "Maize": ["Grayish-green leaf lesions", "Elliptical leaf spots", "Rectangular brown spots", "Defoliation", "Stunted ears"],
+        "Wheat": ["Bright yellow rust pustules in linear stripes", "Leaf sheath lesions", "Black powdery mass in ear heads", "Shriveled grains", "Stunted growth"],
+        "Barley": ["Dark net-like leaf patterns", "Covered smut in grain head", "Leaf yellowing", "Shriveling grains"],
+        "Pearl Millet": ["Chlorotic white leaf streaks", "Downy growth under leaves", "Green leaf-like earhead (green ear)", "Grain loss"],
+        "Sorghum": ["Pink or white mold on grains", "Chalky fragile grains", "Drooping leaves", "Shoot fly damage"],
+        "Finger Millet": ["Spindle-shaped leaf spots", "Blackened neck joint (neck blast)", "Choked fingers", "Poor grain fill"],
+        "Oats": ["Rust colored pustules", "Leaf sheath yellowing", "Stunted growth", "Grain shriveling"],
+        "Chickpea": ["Drooping petioles and leaves", "Internal brown vascular discoloration", "Concentric ring spots on pods", "Stem breakage"],
+        "Pigeon Pea": ["Bushy pale green leaves", "No flowering or podding", "Mosaic leaf pattern", "Stunted growth"],
+        "Lentil": ["Yellowish-white leaf pustules", "Dark brown rust spots", "Defoliation", "Pod failure"],
+        "Green Gram": ["Yellow and green mosaic patches", "Leaf lamina yellowing", "Stunted plants", "White powdery leaf coating"],
+        "Black Gram": ["White powdery spots on leaves", "Leaf yellowing and drop", "Mosaic yellowing", "Shriveled pods"],
+        "Kidney Beans": ["Water-soaked leaf lesions", "Stunted growth", "Pod spotting", "Leaf drying"],
+        "Cotton": ["Upward/downward leaf curling", "Thickened leaf veins and enation", "Angular water-soaked leaf spots", "Sunken boll spots", "Stunted growth"],
+        "Sugarcane": ["Red internal stalk discoloration with white patches", "Alcoholic sour odor", "Black whip-like structure from apex", "Drying cane tops"],
+        "Jute": ["Brown water-soaked stem spots", "Stem shredding and rotting", "Black pycnidia on bark"],
+        "Tobacco": ["Mottled green patches", "Leaf curling and blistering", "Desuckering decay", "Stunted leaf expansion"],
+        "Rubber": ["Water-soaked leaf lesions", "Heavy monsoon leaf fall", "Petiole latex droplets"],
+        "Groundnuts": ["Reddish-brown circular spots with yellow halo (Tikka)", "Dark brown leaf spots", "Severe leaf drop", "Stem lesions"],
+        "Mustard": ["Concentric dark brown leaf spots", "Black pod spots and shattering", "White raised leaf pustules", "Staghead shoot deformation"],
+        "Soybeans": ["Tan to dark brown leaf pustules", "Rapid leaf yellowing", "Brown leaf spot lesions", "Defoliation"],
+        "Sunflower": ["Angular dark brown leaf spots", "Linear stem lesions", "Leaf drying and drop"],
+        "Sesame": ["Water-soaked leaf spots", "Stem rot", "Pod discoloration"],
+        "Castor": ["Leaf spot lesions", "Blighted foliage", "Pod rot"],
+        "Safflower": ["Leaf spots", "Stem decay", "Flower head drying"],
+        "Coffee": ["Orange rust spots on leaf underside", "Leaf fall", "Berry blotch"],
+        "Tea": ["Orange velvety spots", "Stem cracking", "Leaf green loss", "Premature defoliation"],
+        "Coconut": ["Leaf yellowing and drooping", "Stem bleeding", "Bud rot", "Nut shedding"],
+        "Cashew": ["Anthracnose leaf spots", "Blossom blight", "Dieback of twigs"],
+        "Mango": ["Dark brown spots on leaves and panicles", "Blossom blight", "Tear-stain fruit lesions", "White powdery coating on flowers"],
+        "Banana": ["Yellowing lower leaves", "Petiole buckling", "Pseudostem splitting", "Reddish-brown vascular stain", "Elliptical leaf streaks"],
+        "Orange": ["Corky raised brown leaf and fruit spots (Canker)", "Yellow halo on leaves", "Premature fruit drop"],
+        "Apple": ["Olive-green velvety leaf spots", "Dark corky scabby fruit lesions", "Fruit cracking and distortion"],
+        "Grapes": ["Yellow oily leaf spots", "White downy fungal growth on underside", "Brown shriveled berries"],
+        "Pomegranate": ["Black star-shaped fruit cracks (Teliya)", "Water-soaked leaf spots", "Branch dieback"],
+        "Papaya": ["Yellow leaf mosaic and shoe-stringing", "Water-soaked green rings on fruit", "Stunted growth"],
+        "Watermelon": ["Sudden vine wilting", "Brown leaf lesions", "Sunken fruit spots"],
+        "Guava": ["Fruit anthracnose spots", "Leaf spotting", "Wilting of branches"],
+        "Pineapple": ["Heart rot", "Leaf tip yellowing", "Fruit rot"],
+        "Jackfruit": ["Fruit rot", "Leaf spotting", "Dieback"],
+        "Litchi": ["Fruit cracking", "Leaf curl", "Blossom rot"],
+        "Lemon": ["Corky scab spots on leaves and fruits", "Yellow halo", "Twig dieback"],
+        "Potato": ["Water-soaked dark leaf lesions", "White cottony leaf underside mold", "Tuber internal dry rot", "Concentric ring spots"],
+        "Tomato": ["Upward leaf curling and yellowing", "Bushy stunting", "Lack of fruit set", "Dark spots with concentric rings", "Collar rot"],
+        "Onion": ["Purple sunken leaf spots", "Leaf yellowing", "Foliage tip drying", "Neck rot in bulbs"],
+        "Cauliflower": ["V-shaped yellow leaf margin lesions", "Black vascular stem ring", "Head rotting and foul smell"],
+        "Cabbage": ["Club-like root swelling", "Daytime leaf wilting", "Yellowing and stunting"],
+        "Brinjal": ["Gray pale leaf spots", "Sunken dark fruit rot", "Damping-off of seedlings"],
+        "Lady Finger": ["Yellow network of leaf veins (YVMV)", "Bright yellow leaf lamina", "Stunted hard yellow pods"],
+        "Chilli": ["Upward leaf rolling and curling", "Stunted growth", "Circular dark fruit spots with concentric rings", "Dieback"],
+        "Pumpkin": ["Downy mildew spots", "Powdery white leaf coating", "Fruit decay"],
+        "Black Pepper": ["Rapid green leaf wilting (Quick Wilt)", "Collar and root rot", "Blackened stems"],
+        "Cardamom": ["Discontinuous pale yellow leaf streaks (Kkatte)", "Mosaic mottling", "Reduced tillering"],
+        "Ginger": ["Water-soaked collar lesions", "Leaf tip yellowing", "Soft watery foul-smelling rhizome rot"],
+        "Turmeric": ["Lower leaf yellowing", "Basal pseudostem soft rot", "Rhizome core decay"],
+        "Garlic": ["Purple sunken leaf spots", "Tip drying of foliage", "Small soft bulbs"],
+        "Coriander": ["Tumor-like stem galls", "Deformed woody seeds", "Stem swellings"],
+        "Cumin": ["Drooping of young plant tips", "Rapid leaf drying", "Vascular root discoloration"],
+        "Fenugreek": ["Powdery white leaf spots", "Leaf drop", "Downy mildew"]
+    };
+
+    // ── DOM refs ───────────────────────────────────────────────────────────
+    const cropSelect    = document.getElementById('cropSelect');
+    const symptomsSection = document.getElementById('symptomsSection');
+    const symptomsList  = document.getElementById('symptomsList');
+    const submitBtn     = document.getElementById('submitBtn');
+    const fileInput     = document.getElementById('fileInput');
+    const dropZone      = document.getElementById('dropZone');
+    const uploadPrompt  = document.getElementById('uploadPrompt');
+    const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+    const imagePreview  = document.getElementById('imagePreview');
+    const removeImageBtn = document.getElementById('removeImageBtn');
+    const diagnoseForm  = document.getElementById('diagnoseForm');
+    const resultsPlaceholder = document.getElementById('resultsPlaceholder');
+    const loadingState  = document.getElementById('loadingState');
+    const resultContainer = document.getElementById('resultContainer');
+
+    if (!cropSelect) return; // guard: page not loaded yet
+
+    // ── File Upload Logic ──────────────────────────────────────────────────
+
+    // Click on dropZone → open file picker (but NOT when clicking Remove button)
+    dropZone.addEventListener('click', function(e) {
+        if (e.target === removeImageBtn || removeImageBtn.contains(e.target)) return;
+        fileInput.click();
+    });
+
+    // Keyboard accessibility: Enter or Space on dropZone
+    dropZone.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInput.click();
+        }
+    });
+
+    // Drag-over highlight
+    dropZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        dropZone.style.background = '#f0fdf4';
+    });
+    dropZone.addEventListener('dragleave', function() {
+        dropZone.style.background = '';
+    });
+
+    // Drop file
+    dropZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropZone.style.background = '';
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            showPreview(file);
+            // Assign dropped file to the actual input via DataTransfer
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            fileInput.files = dt.files;
+        }
+    });
+
+    // File input change (after browse dialog)
+    fileInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) showPreview(file);
+    });
+
+    function showPreview(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            imagePreview.src = e.target.result;
+            uploadPrompt.classList.add('d-none');
+            imagePreviewContainer.classList.remove('d-none');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Remove image
+    removeImageBtn.addEventListener('click', function(e) {
+        e.stopPropagation(); // prevent dropZone click from re-opening file picker
+        fileInput.value = '';
+        imagePreview.src = '';
+        uploadPrompt.classList.remove('d-none');
+        imagePreviewContainer.classList.add('d-none');
+        dropZone.style.background = '';
+    });
+
+    // ── Crop → Symptoms ───────────────────────────────────────────────────
+    cropSelect.addEventListener('change', function() {
+        const selectedCrop = this.value;
+        symptomsList.innerHTML = '';
+
+        if (selectedCrop && cropSymptoms[selectedCrop]) {
+            symptomsSection.classList.remove('d-none');
+            cropSymptoms[selectedCrop].forEach(function(symptom, index) {
+                const div = document.createElement('div');
+                div.className = 'form-check mb-2';
+                div.innerHTML =
+                    '<input class="form-check-input symptom-checkbox" type="checkbox" name="symptoms" value="' + symptom + '" id="symptom_' + index + '">' +
+                    '<label class="form-check-label text-muted small" for="symptom_' + index + '">' + symptom + '</label>';
+                symptomsList.appendChild(div);
+            });
+            document.querySelectorAll('.symptom-checkbox').forEach(function(cb) {
+                cb.addEventListener('change', validateForm);
+            });
+            validateForm();
+        } else {
+            symptomsSection.classList.add('d-none');
+            submitBtn.disabled = true;
+        }
+    });
+
+    function validateForm() {
+        const cropSelected = cropSelect.value !== '';
+        const checkedCount = document.querySelectorAll('.symptom-checkbox:checked').length;
+        submitBtn.disabled = !(cropSelected && checkedCount > 0);
+    }
+
+    // ── Form Submission (AJAX) ─────────────────────────────────────────────
+    diagnoseForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        resultsPlaceholder.classList.add('d-none');
+        resultContainer.classList.add('d-none');
+        loadingState.classList.remove('d-none');
+
+        const formData = new FormData(diagnoseForm);
+
+        setTimeout(function() {
+            fetch("{% url 'disease_identifier' %}", {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                loadingState.classList.add('d-none');
+                if (data.status === 'success') {
+                    const result = data.result;
+                    document.getElementById('resultDisease').textContent    = result.disease;
+                    document.getElementById('resultScientific').textContent = result.scientific_name;
+                    document.getElementById('resultDescription').textContent = result.description;
+                    document.getElementById('resultScore').textContent      = result.score + '%';
+
+                    const severity = document.getElementById('resultSeverity');
+                    if (result.disease === 'Healthy / Undetermined') {
+                        severity.textContent  = 'Crop Healthy';
+                        severity.className    = 'badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold mb-2';
+                        document.getElementById('resultScore').className = 'fs-1 fw-bold text-success';
+                    } else {
+                        severity.textContent  = 'Disease Detected';
+                        severity.className    = 'badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold mb-2';
+                        document.getElementById('resultScore').className = 'fs-1 fw-bold text-danger';
+                    }
+
+                    populateList('organicList',    result.organic_control,  'fa-leaf text-success');
+                    populateList('chemicalList',   result.chemical_control, 'fa-flask text-danger');
+                    populateList('preventionList', result.prevention,       'fa-shield-halved text-primary');
+
+                    resultContainer.classList.remove('d-none');
+                } else {
+                    const errMsg = data.message || data.error || 'Diagnostic computation failed.';
+                    alert('Error: ' + errMsg);
+                    resultsPlaceholder.classList.remove('d-none');
+                }
+            })
+            .catch(function(error) {
+                loadingState.classList.add('d-none');
+                resultsPlaceholder.classList.remove('d-none');
+                alert('Diagnostic server failed to reply. Please check connection.');
+                console.error('AJAX Error:', error);
+            });
+        }, 1200);
+    });
+
+    function populateList(elementId, itemsArray, iconClass) {
+        const listEl = document.getElementById(elementId);
+        listEl.innerHTML = '';
+        if (itemsArray && itemsArray.length > 0) {
+            itemsArray.forEach(function(item) {
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex align-items-start gap-3 bg-transparent border-0 px-0 py-2';
+                li.innerHTML = '<i class="fa-solid ' + iconClass + ' mt-1 fs-5"></i><div class="text-muted leading-relaxed">' + item + '</div>';
+                listEl.appendChild(li);
+            });
+        } else {
+            listEl.innerHTML = '<li class="list-group-item text-muted bg-transparent border-0 px-0">No specific recommendation details found.</li>';
+        }
+    }
+
+    // ── Reset ──────────────────────────────────────────────────────────────
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        diagnoseForm.reset();
+        symptomsSection.classList.add('d-none');
+        symptomsList.innerHTML = '';
+        submitBtn.disabled = true;
+        fileInput.value = '';
+        imagePreview.src = '';
+        uploadPrompt.classList.remove('d-none');
+        imagePreviewContainer.classList.add('d-none');
+        dropZone.style.background = '';
+        resultContainer.classList.add('d-none');
+        resultsPlaceholder.classList.remove('d-none');
+    });
+})();
+</script>
+{% endblock %}
+
+{% block extra_js %}{% endblock %}

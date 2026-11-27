@@ -1,0 +1,263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title class="notranslate" translate="no">Agrisense | Sign Up</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Global Custom CSS -->
+    <link href="{% static 'css/index.css' %}" rel="stylesheet">
+</head>
+<body class="auth-wrapper">
+
+    <!-- Floating Back to Home button -->
+    <div class="position-absolute top-0 start-0 m-3 m-sm-4" style="z-index: 10;">
+        <a href="{% url 'home' %}" class="btn btn-outline-success btn-sm rounded-pill px-3 py-2 shadow-sm d-inline-flex align-items-center gap-2" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-color: rgba(25, 135, 84, 0.25); font-weight: 600;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <!-- Background decorative blobs -->
+    <div class="auth-bg-blob auth-blob-1"></div>
+    <div class="auth-bg-blob auth-blob-2"></div>
+
+    <div class="container d-flex justify-content-center align-items-center py-5" style="min-height: 100vh;">
+        <div class="card auth-card glass-card border-0 animated-fade my-4">
+            
+            <div class="text-center mb-4">
+                <a href="{% url 'home' %}" class="d-inline-flex align-items-center gap-2 mb-3 text-decoration-none notranslate" translate="no">
+                    <i class="fa-solid fa-leaf text-success fs-2"></i>
+                    <h2 class="mb-0 fw-bold text-success-emphasis">Agri<span class="text-success">sense</span></h2>
+                </a>
+                <h5 class="text-muted">Register a Farmer Account</h5>
+                <p class="small text-muted">Join <span class="notranslate" translate="no">Agrisense</span> to optimize your yields and manage crop diseases.</p>
+            </div>
+
+            <!-- Display Messages -->
+            {% if messages %}
+            <div class="mb-3">
+                {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                    <div class="d-flex align-items-center gap-2 small">
+                        {% if message.tags == 'error' %}
+                        <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                        {% else %}
+                        <i class="fa-solid fa-circle-check text-success"></i>
+                        {% endif %}
+                        <div>{{ message }}</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 1rem;"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form action="{% url 'signup' %}" method="POST" id="signupForm" class="needs-validation" novalidate>
+                {% csrf_token %}
+                
+                <!-- Username -->
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold text-muted">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 rounded-start-3" style="border: 1.5px solid rgba(21, 115, 71, 0.15); border-right: none;">
+                            <i class="fa-solid fa-user text-success opacity-70"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0 rounded-end-3" id="username" name="username" placeholder="Choose a username" required>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold text-muted">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 rounded-start-3" style="border: 1.5px solid rgba(21, 115, 71, 0.15); border-right: none;">
+                            <i class="fa-solid fa-envelope text-success opacity-70"></i>
+                        </span>
+                        <input type="email" class="form-control border-start-0 rounded-end-3" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <!-- Additional Profile Details (Saves to MongoDB) -->
+                <div class="row">
+                    <!-- Location Searchable Dropdown -->
+                    <div class="col-md-6 mb-3">
+                        <label for="location" class="form-label fw-semibold text-muted">Location / State</label>
+                        <input type="text" class="form-control" id="location" name="location" list="locationOptions" placeholder="Search State..." required>
+                        <datalist id="locationOptions">
+                            <option value="Andhra Pradesh"></option>
+                            <option value="Arunachal Pradesh"></option>
+                            <option value="Assam"></option>
+                            <option value="Bihar"></option>
+                            <option value="Chhattisgarh"></option>
+                            <option value="Goa"></option>
+                            <option value="Gujarat"></option>
+                            <option value="Haryana"></option>
+                            <option value="Himachal Pradesh"></option>
+                            <option value="Jharkhand"></option>
+                            <option value="Karnataka"></option>
+                            <option value="Kerala"></option>
+                            <option value="Madhya Pradesh"></option>
+                            <option value="Maharashtra"></option>
+                            <option value="Manipur"></option>
+                            <option value="Meghalaya"></option>
+                            <option value="Mizoram"></option>
+                            <option value="Nagaland"></option>
+                            <option value="Odisha"></option>
+                            <option value="Punjab"></option>
+                            <option value="Rajasthan"></option>
+                            <option value="Sikkim"></option>
+                            <option value="Tamil Nadu"></option>
+                            <option value="Telangana"></option>
+                            <option value="Tripura"></option>
+                            <option value="Uttar Pradesh"></option>
+                            <option value="Uttarakhand"></option>
+                            <option value="West Bengal"></option>
+                            <option value="Andaman and Nicobar Islands"></option>
+                            <option value="Chandigarh"></option>
+                            <option value="Dadra and Nagar Haveli and Daman and Diu"></option>
+                            <option value="Delhi"></option>
+                            <option value="Jammu and Kashmir"></option>
+                            <option value="Ladakh"></option>
+                            <option value="Lakshadweep"></option>
+                            <option value="Puducherry"></option>
+                        </datalist>
+                    </div>
+                    <!-- Farm Size -->
+                    <div class="col-md-6 mb-3">
+                        <label for="farm_size" class="form-label fw-semibold text-muted">Farm Size (Acres)</label>
+                        <input type="text" class="form-control" id="farm_size" name="farm_size" placeholder="e.g., 5">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold text-muted">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 rounded-start-3" style="border: 1.5px solid rgba(21, 115, 71, 0.15); border-right: none;">
+                            <i class="fa-solid fa-key text-success opacity-70"></i>
+                        </span>
+                        <input type="password" class="form-control border-start-0" id="password" name="password" placeholder="Create a strong password" required minlength="8" maxlength="12">
+                        <button class="btn btn-outline-secondary border-start-0 rounded-end-3" type="button" id="togglePassword" style="border: 1.5px solid rgba(21, 115, 71, 0.15); border-left: none; background: white;">
+                            <i class="fa-solid fa-eye text-muted" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                    <div id="passwordHelp" class="form-text small opacity-70">Must be 8-12 characters with at least 1 capital letter & 1 special character.</div>
+                    <div id="passwordValidationError" class="text-danger small mt-1 d-none"><i class="fa-solid fa-triangle-exclamation"></i> Password must be 8-12 characters, and have at least 1 capital letter and 1 special character.</div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="mb-4">
+                    <label for="confirm_password" class="form-label fw-semibold text-muted">Confirm Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 rounded-start-3" style="border: 1.5px solid rgba(21, 115, 71, 0.15); border-right: none;">
+                            <i class="fa-solid fa-circle-check text-success opacity-70"></i>
+                        </span>
+                        <input type="password" class="form-control border-start-0 rounded-end-3" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                    </div>
+                    <div id="passwordMatchError" class="text-danger small mt-1 d-none"><i class="fa-solid fa-triangle-exclamation"></i> Passwords do not match!</div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary w-100 py-3 mb-3" id="submitBtn">
+                    <i class="fa-solid fa-user-plus me-2"></i>Create Account
+                </button>
+
+                <div class="text-center mt-3">
+                    <p class="small text-muted">
+                        Already have a farmer account? 
+                        <a href="{% url 'login' %}" class="text-success fw-bold text-decoration-none">Login Here</a>
+                    </p>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Client-side validations and toggles -->
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirm_password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const matchError = document.getElementById('passwordMatchError');
+        const form = document.getElementById('signupForm');
+
+        // Toggle password view
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            if (type === 'text') {
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        });
+
+        const validationError = document.getElementById('passwordValidationError');
+
+        // Real-time password match validator
+        function checkPasswordMatch() {
+            if (confirmInput.value !== "" && passwordInput.value !== confirmInput.value) {
+                matchError.classList.remove('d-none');
+                confirmInput.classList.add('is-invalid');
+                return false;
+            } else {
+                matchError.classList.add('d-none');
+                confirmInput.classList.remove('is-invalid');
+                if (confirmInput.value !== "") {
+                    confirmInput.classList.add('is-valid');
+                }
+                return true;
+            }
+        }
+
+        // Real-time password strength validation (8-12 chars, 1 capital, 1 special)
+        function checkPasswordValidity() {
+            const pass = passwordInput.value;
+            const hasCapital = /[A-Z]/.test(pass);
+            const hasSpecial = /[^A-Za-z0-9]/.test(pass);
+            const hasValidLength = pass.length >= 8 && pass.length <= 12;
+
+            if (pass !== "" && (!hasCapital || !hasSpecial || !hasValidLength)) {
+                validationError.classList.remove('d-none');
+                passwordInput.classList.add('is-invalid');
+                passwordInput.classList.remove('is-valid');
+                return false;
+            } else {
+                validationError.classList.add('d-none');
+                passwordInput.classList.remove('is-invalid');
+                if (pass !== "") {
+                    passwordInput.classList.add('is-valid');
+                }
+                return true;
+            }
+        }
+
+        passwordInput.addEventListener('keyup', function() {
+            checkPasswordValidity();
+            checkPasswordMatch();
+        });
+        confirmInput.addEventListener('keyup', checkPasswordMatch);
+
+        // Form submit interceptor
+        form.addEventListener('submit', function (event) {
+            const isValidMatch = checkPasswordMatch();
+            const isValidPassword = checkPasswordValidity();
+            if (!form.checkValidity() || !isValidMatch || !isValidPassword) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        }, false);
+    </script>
+</body>
+</html>

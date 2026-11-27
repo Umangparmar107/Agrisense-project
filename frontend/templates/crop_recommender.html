@@ -1,0 +1,375 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Smart Crop Recommender{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <div class="row g-4">
+        
+        <!-- Left Side: Soil & Climate Input Form -->
+        <div class="col-lg-5">
+            <div class="card glass-card border-0 p-4">
+                <h5 class="fw-bold text-success-emphasis mb-3">
+                    <i class="fa-solid fa-flask-vial me-2 text-success"></i>Soil & Climate Parameters
+                </h5>
+                <p class="text-muted small">Input your agricultural readings below. Our custom mathematical classifier model will calculate distance-based suitability coordinates to recommend crops.</p>
+                
+                <form action="{% url 'crop_recommender' %}" method="POST" id="recommenderForm">
+                    {% csrf_token %}
+                    
+                    <!-- Region Selector — searchable, like signup page -->
+                    <div class="mb-3">
+                        <label for="regionInput" class="form-label fw-semibold text-muted small">
+                            Your State / Region
+                            {% if user_location and not inputs %}
+                            <span class="badge bg-success ms-2 fw-normal" style="font-size:0.65rem;">
+                                <i class="fa-solid fa-location-dot me-1"></i>Auto-detected from your profile
+                            </span>
+                            {% endif %}
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="regionInput"
+                            name="region"
+                            list="regionStateOptions"
+                            placeholder="Search your state..."
+                            value="{% if inputs %}{{ inputs.region }}{% else %}{{ user_location }}{% endif %}"
+                            autocomplete="off"
+                        >
+                        <datalist id="regionStateOptions">
+                            <option value="Andhra Pradesh"></option>
+                            <option value="Arunachal Pradesh"></option>
+                            <option value="Assam"></option>
+                            <option value="Bihar"></option>
+                            <option value="Chhattisgarh"></option>
+                            <option value="Goa"></option>
+                            <option value="Gujarat"></option>
+                            <option value="Haryana"></option>
+                            <option value="Himachal Pradesh"></option>
+                            <option value="Jharkhand"></option>
+                            <option value="Karnataka"></option>
+                            <option value="Kerala"></option>
+                            <option value="Madhya Pradesh"></option>
+                            <option value="Maharashtra"></option>
+                            <option value="Manipur"></option>
+                            <option value="Meghalaya"></option>
+                            <option value="Mizoram"></option>
+                            <option value="Nagaland"></option>
+                            <option value="Odisha"></option>
+                            <option value="Punjab"></option>
+                            <option value="Rajasthan"></option>
+                            <option value="Sikkim"></option>
+                            <option value="Tamil Nadu"></option>
+                            <option value="Telangana"></option>
+                            <option value="Tripura"></option>
+                            <option value="Uttar Pradesh"></option>
+                            <option value="Uttarakhand"></option>
+                            <option value="West Bengal"></option>
+                            <option value="Andaman and Nicobar Islands"></option>
+                            <option value="Chandigarh"></option>
+                            <option value="Dadra and Nagar Haveli and Daman and Diu"></option>
+                            <option value="Delhi"></option>
+                            <option value="Jammu and Kashmir"></option>
+                            <option value="Ladakh"></option>
+                            <option value="Lakshadweep"></option>
+                            <option value="Puducherry"></option>
+                        </datalist>
+                        <div class="form-text" style="font-size:0.65rem;">Type your state to get region-specific crop recommendations & soil defaults.</div>
+                    </div>
+
+                    <!-- Region Recommended Values Info Banner -->
+                    <div id="regionInfoBanner" class="d-none mb-3 p-2 rounded-3 border border-success-subtle" style="background:rgba(21,115,71,0.05); font-size:0.72rem;">
+                        <div class="fw-semibold text-success mb-1"><i class="fa-solid fa-circle-info me-1"></i>Recommended values for <span id="regionInfoName"></span> — loaded automatically</div>
+                        <div class="row g-1 text-muted">
+                            <div class="col-4"><b>N:</b> <span id="infoN"></span> mg/kg</div>
+                            <div class="col-4"><b>P:</b> <span id="infoP"></span> mg/kg</div>
+                            <div class="col-4"><b>K:</b> <span id="infoK"></span> mg/kg</div>
+                            <div class="col-4"><b>pH:</b> <span id="infoPH"></span></div>
+                            <div class="col-4"><b>Temp:</b> <span id="infoTemp"></span>°C</div>
+                            <div class="col-4"><b>Humidity:</b> <span id="infoHumidity"></span>%</div>
+                            <div class="col-12"><b>Rainfall:</b> <span id="infoRainfall"></span> mm</div>
+                        </div>
+                    </div>
+
+                    <!-- N P K Inputs -->
+                    <div class="row">
+                        <!-- Nitrogen -->
+                        <div class="col-md-4 mb-3">
+                            <label for="nitrogen" class="form-label fw-semibold text-muted small">Nitrogen (N)</label>
+                            <input type="number" step="any" min="0" max="200" class="form-control" id="nitrogen" name="nitrogen" value="{% if inputs %}{{ inputs.n }}{% else %}80{% endif %}" required>
+                            <div class="form-text" style="font-size: 0.65rem;">Range: 0-200 mg/kg</div>
+                        </div>
+                        <!-- Phosphorus -->
+                        <div class="col-md-4 mb-3">
+                            <label for="phosphorus" class="form-label fw-semibold text-muted small">Phosphorus (P)</label>
+                            <input type="number" step="any" min="0" max="150" class="form-control" id="phosphorus" name="phosphorus" value="{% if inputs %}{{ inputs.p }}{% else %}45{% endif %}" required>
+                            <div class="form-text" style="font-size: 0.65rem;">Range: 0-150 mg/kg</div>
+                        </div>
+                        <!-- Potassium -->
+                        <div class="col-md-4 mb-3">
+                            <label for="potassium" class="form-label fw-semibold text-muted small">Potassium (K)</label>
+                            <input type="number" step="any" min="0" max="300" class="form-control" id="potassium" name="potassium" value="{% if inputs %}{{ inputs.k }}{% else %}40{% endif %}" required>
+                            <div class="form-text" style="font-size: 0.65rem;">Range: 0-300 mg/kg</div>
+                        </div>
+                    </div>
+                    
+                    <!-- pH Input -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <label for="ph" class="form-label fw-semibold text-muted small">Soil pH (Acidity/Alkalinity)</label>
+                            <span class="fw-bold text-success" id="phVal">{% if inputs %}{{ inputs.ph }}{% else %}6.5{% endif %}</span>
+                        </div>
+                        <input type="range" class="form-range" min="3.5" max="9.0" step="0.1" id="ph" name="ph" value="{% if inputs %}{{ inputs.ph }}{% else %}6.5{% endif %}">
+                        <div class="d-flex justify-content-between text-muted" style="font-size: 0.65rem;">
+                            <span>Acidic (3.5)</span>
+                            <span>Neutral (7.0)</span>
+                            <span>Alkaline (9.0)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Climate sliders -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <label for="temperature" class="form-label fw-semibold text-muted small">Temperature (°C)</label>
+                            <span class="fw-bold text-success" id="tempVal">{% if inputs %}{{ inputs.temp }}{% else %}24{% endif %}°C</span>
+                        </div>
+                        <input type="range" class="form-range" min="5" max="45" step="1" id="temperature" name="temperature" value="{% if inputs %}{{ inputs.temp }}{% else %}24{% endif %}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <label for="humidity" class="form-label fw-semibold text-muted small">Humidity (%)</label>
+                            <span class="fw-bold text-success" id="humidityVal">{% if inputs %}{{ inputs.humidity }}{% else %}70{% endif %}%</span>
+                        </div>
+                        <input type="range" class="form-range" min="15" max="95" step="1" id="humidity" name="humidity" value="{% if inputs %}{{ inputs.humidity }}{% else %}70{% endif %}">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <label for="rainfall" class="form-label fw-semibold text-muted small">Rainfall (mm)</label>
+                            <span class="fw-bold text-success" id="rainfallVal">{% if inputs %}{{ inputs.rainfall }}{% else %}150{% endif %} mm</span>
+                        </div>
+                        <input type="range" class="form-range" min="30" max="300" step="5" id="rainfall" name="rainfall" value="{% if inputs %}{{ inputs.rainfall }}{% else %}150{% endif %}">
+                    </div>
+                    
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary w-100 py-3" id="submitBtn">
+                        <i class="fa-solid fa-microchip me-2"></i>Run Recommendation Model
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Right Side: Recommendation Outputs -->
+        <div class="col-lg-7">
+            {% if results %}
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-success-emphasis mb-0">
+                            <i class="fa-solid fa-square-poll-vertical text-success me-2"></i>Model Recommendation Results
+                        </h5>
+                    </div>
+                    
+                    <div class="d-flex flex-column gap-4" id="cropRecResults">
+                        {% for item in results %}
+                            <div class="card bg-white border border-success-subtle rounded-3 p-3 position-relative overflow-hidden shadow-sm" style="border-left: 5px solid var(--accent-emerald) !important;">
+                                <!-- Top Row: Name and compatibility -->
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h4 class="fw-bold mb-1 text-success">{{ item.crop }}</h4>
+                                        <span class="badge bg-success-subtle text-success px-2 py-1 small rounded-pill">{{ item.details.type }}</span>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fs-2 fw-bold text-success">{{ item.score }}%</div>
+                                        <div class="small text-muted" style="font-size: 0.7rem; font-weight: 600;">COMPATIBILITY</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Inside Details -->
+                                <div class="row g-2 mb-3 small text-muted">
+                                    <div class="col-md-6">
+                                        <i class="fa-solid fa-compass-drafting text-success me-2"></i>Ideal Soil: <span class="text-dark fw-medium">{{ item.details.soil }}</span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <i class="fa-solid fa-hourglass-half text-success me-2"></i>Growth Cycle: <span class="text-dark fw-medium">{{ item.details.duration }}</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Expert farming advice -->
+                                <div class="bg-light p-2 rounded-3 border small">
+                                    <span class="fw-bold text-success-emphasis d-block mb-1"><i class="fa-solid fa-user-doctor me-1"></i>Farming Advice:</span>
+                                    <span class="text-muted leading-relaxed">{{ item.details.tips }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-top d-flex gap-2">
+                        <a href="{% url 'crop_recommender' %}" class="btn btn-outline-success w-100">
+                            <i class="fa-solid fa-rotate-left me-2"></i>Reset Parameters
+                        </a>
+                        <a href="{% url 'disease_identifier' %}" class="btn btn-primary w-100">
+                            <i class="fa-solid fa-microscope me-2"></i>Diagnose Diseases
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="card glass-card border-0 p-5 h-100 text-center d-flex flex-column align-items-center justify-content-center">
+                    <div class="widget-icon mb-4" style="width: 80px; height: 80px; font-size: 3rem;">
+                        <i class="fa-solid fa-seedling text-success"></i>
+                    </div>
+                    <h4 class="fw-bold">Model Recommendations</h4>
+                    <p class="text-muted" style="max-width: 420px;">Provide soil and weather indicators in the left panel to execute the distance-based classifier recommendation. Recommendations are ranked by calculated compatibility percentages.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+    </div>
+</div>
+
+<script>
+(function() {
+    // ── Region → Accurate State-by-State ICAR Soil & Agro-Climatic Data ────────
+    const REGION_DEFAULTS = {
+        'Punjab': { label: 'Punjab', n: 90, p: 50, k: 35, ph: 6.8, temp: 21, humidity: 55, rainfall: 65 },
+        'Haryana': { label: 'Haryana', n: 85, p: 45, k: 40, ph: 7.2, temp: 23, humidity: 52, rainfall: 70 },
+        'Uttar Pradesh': { label: 'Uttar Pradesh', n: 95, p: 48, k: 45, ph: 6.9, temp: 24, humidity: 60, rainfall: 95 },
+        'Uttarakhand': { label: 'Uttarakhand', n: 75, p: 35, k: 50, ph: 6.2, temp: 18, humidity: 65, rainfall: 140 },
+        'Himachal Pradesh': { label: 'Himachal Pradesh', n: 70, p: 30, k: 55, ph: 6.0, temp: 16, humidity: 60, rainfall: 120 },
+        'Jammu and Kashmir': { label: 'Jammu & Kashmir', n: 65, p: 28, k: 48, ph: 6.3, temp: 15, humidity: 58, rainfall: 85 },
+        'Ladakh': { label: 'Ladakh', n: 60, p: 25, k: 45, ph: 7.0, temp: 12, humidity: 45, rainfall: 35 },
+        'Chandigarh': { label: 'Chandigarh', n: 85, p: 45, k: 40, ph: 7.0, temp: 23, humidity: 52, rainfall: 70 },
+        'Delhi': { label: 'Delhi', n: 80, p: 40, k: 42, ph: 7.1, temp: 25, humidity: 50, rainfall: 75 },
+        'Gujarat': { label: 'Gujarat', n: 120, p: 42, k: 20, ph: 7.6, temp: 28, humidity: 55, rainfall: 75 },
+        'Rajasthan': { label: 'Rajasthan', n: 100, p: 35, k: 30, ph: 7.8, temp: 29, humidity: 40, rainfall: 45 },
+        'Maharashtra': { label: 'Maharashtra', n: 105, p: 38, k: 35, ph: 7.4, temp: 27, humidity: 62, rainfall: 110 },
+        'Madhya Pradesh': { label: 'Madhya Pradesh', n: 98, p: 40, k: 38, ph: 7.3, temp: 26, humidity: 54, rainfall: 90 },
+        'Goa': { label: 'Goa', n: 60, p: 25, k: 90, ph: 5.8, temp: 28, humidity: 80, rainfall: 250 },
+        'Dadra and Nagar Haveli and Daman and Diu': { label: 'Dadra & Nagar Haveli', n: 110, p: 40, k: 25, ph: 7.5, temp: 28, humidity: 60, rainfall: 90 },
+        'Karnataka': { label: 'Karnataka', n: 50, p: 30, k: 120, ph: 6.2, temp: 27, humidity: 72, rainfall: 140 },
+        'Kerala': { label: 'Kerala', n: 45, p: 25, k: 130, ph: 5.5, temp: 27, humidity: 85, rainfall: 280 },
+        'Tamil Nadu': { label: 'Tamil Nadu', n: 55, p: 32, k: 115, ph: 6.6, temp: 29, humidity: 70, rainfall: 110 },
+        'Andhra Pradesh': { label: 'Andhra Pradesh', n: 65, p: 36, k: 100, ph: 6.7, temp: 28, humidity: 68, rainfall: 95 },
+        'Telangana': { label: 'Telangana', n: 70, p: 38, k: 95, ph: 6.8, temp: 28, humidity: 65, rainfall: 90 },
+        'Lakshadweep': { label: 'Lakshadweep', n: 45, p: 20, k: 120, ph: 6.0, temp: 28, humidity: 82, rainfall: 220 },
+        'Puducherry': { label: 'Puducherry', n: 55, p: 30, k: 110, ph: 6.5, temp: 29, humidity: 72, rainfall: 120 },
+        'West Bengal': { label: 'West Bengal', n: 80, p: 40, k: 40, ph: 6.5, temp: 26, humidity: 82, rainfall: 200 },
+        'Bihar': { label: 'Bihar', n: 88, p: 42, k: 45, ph: 6.7, temp: 25, humidity: 70, rainfall: 125 },
+        'Jharkhand': { label: 'Jharkhand', n: 80, p: 38, k: 50, ph: 6.2, temp: 25, humidity: 68, rainfall: 130 },
+        'Odisha': { label: 'Odisha', n: 75, p: 35, k: 55, ph: 6.1, temp: 27, humidity: 78, rainfall: 160 },
+        'Chhattisgarh': { label: 'Chhattisgarh', n: 82, p: 38, k: 50, ph: 6.3, temp: 26, humidity: 72, rainfall: 135 },
+        'Assam': { label: 'Assam', n: 65, p: 30, k: 60, ph: 5.6, temp: 23, humidity: 84, rainfall: 240 },
+        'Meghalaya': { label: 'Meghalaya', n: 60, p: 28, k: 65, ph: 5.4, temp: 20, humidity: 85, rainfall: 270 },
+        'Tripura': { label: 'Tripura', n: 65, p: 32, k: 58, ph: 5.7, temp: 24, humidity: 82, rainfall: 220 },
+        'Manipur': { label: 'Manipur', n: 62, p: 29, k: 62, ph: 5.5, temp: 21, humidity: 80, rainfall: 210 },
+        'Mizoram': { label: 'Mizoram', n: 58, p: 27, k: 64, ph: 5.3, temp: 22, humidity: 82, rainfall: 230 },
+        'Nagaland': { label: 'Nagaland', n: 60, p: 28, k: 60, ph: 5.5, temp: 20, humidity: 80, rainfall: 200 },
+        'Arunachal Pradesh': { label: 'Arunachal Pradesh', n: 55, p: 26, k: 65, ph: 5.2, temp: 18, humidity: 84, rainfall: 250 },
+        'Sikkim': { label: 'Sikkim', n: 58, p: 28, k: 62, ph: 5.4, temp: 16, humidity: 82, rainfall: 230 },
+        'Andaman and Nicobar Islands': { label: 'Andaman & Nicobar', n: 60, p: 25, k: 80, ph: 5.8, temp: 27, humidity: 85, rainfall: 290 },
+    };
+
+    // ── DOM references ───────────────────────────────────────────────────────
+    const regionInput    = document.getElementById('regionInput');
+    const phInput        = document.getElementById('ph');
+    const phVal          = document.getElementById('phVal');
+    const tempInput      = document.getElementById('temperature');
+    const tempVal        = document.getElementById('tempVal');
+    const humidityInput  = document.getElementById('humidity');
+    const humidityVal    = document.getElementById('humidityVal');
+    const rainfallInput  = document.getElementById('rainfall');
+    const rainfallVal    = document.getElementById('rainfallVal');
+    const nitrogenInput  = document.getElementById('nitrogen');
+    const phosphorusInput= document.getElementById('phosphorus');
+    const potassiumInput = document.getElementById('potassium');
+    const banner         = document.getElementById('regionInfoBanner');
+
+    if (!regionInput) return;
+
+    // ── Resolve typed value to a region key ──────────────────────────────────
+    function resolveZone(val) {
+        if (!val) return '';
+        const trimmed = val.trim();
+        if (REGION_DEFAULTS[trimmed]) return trimmed;
+        const keys = Object.keys(REGION_DEFAULTS);
+        const match = keys.find(k => k.toLowerCase() === trimmed.toLowerCase());
+        return match || '';
+    }
+
+    // ── Populate input fields with accurate regional defaults ────────────────
+    function showRegionRecommendations(region, autoFill = true) {
+        const d = REGION_DEFAULTS[region];
+        if (!d || !banner) return;
+
+        if (autoFill) {
+            if (nitrogenInput) nitrogenInput.value = d.n;
+            if (phosphorusInput) phosphorusInput.value = d.p;
+            if (potassiumInput) potassiumInput.value = d.k;
+
+            if (phInput && phVal) {
+                phInput.value = d.ph;
+                phVal.textContent = d.ph.toFixed(1);
+            }
+            if (tempInput && tempVal) {
+                tempInput.value = d.temp;
+                tempVal.textContent = d.temp + '°C';
+            }
+            if (humidityInput && humidityVal) {
+                humidityInput.value = d.humidity;
+                humidityVal.textContent = d.humidity + '%';
+            }
+            if (rainfallInput && rainfallVal) {
+                rainfallInput.value = d.rainfall;
+                rainfallVal.textContent = d.rainfall + ' mm';
+            }
+        }
+
+        const nameElem = document.getElementById('regionInfoName');
+        if (nameElem) nameElem.textContent = d.label;
+        const elemN = document.getElementById('infoN'); if (elemN) elemN.textContent = d.n;
+        const elemP = document.getElementById('infoP'); if (elemP) elemP.textContent = d.p;
+        const elemK = document.getElementById('infoK'); if (elemK) elemK.textContent = d.k;
+        const elemPH = document.getElementById('infoPH'); if (elemPH) elemPH.textContent = d.ph;
+        const elemTemp = document.getElementById('infoTemp'); if (elemTemp) elemTemp.textContent = d.temp;
+        const elemHum = document.getElementById('infoHumidity'); if (elemHum) elemHum.textContent = d.humidity;
+        const elemRain = document.getElementById('infoRainfall'); if (elemRain) elemRain.textContent = d.rainfall;
+        
+        banner.classList.remove('d-none');
+    }
+
+    // ── On region input change ───────────────────────────────────────────────
+    regionInput.addEventListener('input', function () {
+        const zone = resolveZone(this.value);
+        if (zone) showRegionRecommendations(zone, true);
+        else if (banner) banner.classList.add('d-none');
+    });
+
+    // ── On page load: auto-populate attributes based on selected state ────────
+    let currentRegion = regionInput.value ? regionInput.value.trim() : '';
+    if (!currentRegion && '{{ user_location }}') {
+        currentRegion = '{{ user_location }}'.trim();
+        regionInput.value = currentRegion;
+    }
+    
+    const zone = resolveZone(currentRegion);
+    if (zone) {
+        showRegionRecommendations(zone, true);
+    } else {
+        // Fallback default
+        showRegionRecommendations('Gujarat', true);
+        if (!regionInput.value) regionInput.value = 'Gujarat';
+    }
+
+    if (phInput && phVal) phVal.textContent = parseFloat(phInput.value).toFixed(1);
+    if (tempInput && tempVal) tempVal.textContent = tempInput.value + '°C';
+    if (humidityInput && humidityVal) humidityVal.textContent = humidityInput.value + '%';
+    if (rainfallInput && rainfallVal) rainfallVal.textContent = rainfallInput.value + ' mm';
+
+    // ── Manual slider change listeners ────────────────────────────────────────
+    if (phInput && phVal) phInput.addEventListener('input', () => { phVal.textContent = parseFloat(phInput.value).toFixed(1); });
+    if (tempInput && tempVal) tempInput.addEventListener('input', () => { tempVal.textContent = tempInput.value + '°C'; });
+    if (humidityInput && humidityVal) humidityInput.addEventListener('input', () => { humidityVal.textContent = humidityInput.value + '%'; });
+    if (rainfallInput && rainfallVal) rainfallInput.addEventListener('input', () => { rainfallVal.textContent = rainfallInput.value + ' mm'; });
+})();
+</script>
+{% endblock %}

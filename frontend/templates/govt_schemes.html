@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block page_title %}PM-KISAN & Govt Schemes | सरकारी योजनाएं{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Header Banner -->
+    <div class="card glass-card border-0 p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill fw-bold mb-2">Government Support Portal</span>
+                <h3 class="fw-bold text-success-emphasis mb-1">PM-KISAN & Indian Agricultural Schemes (सरकारी योजनाएं)</h3>
+                <p class="text-muted small mb-0">Official guide for Indian farmers to access government financial assistance, crop insurance, and subsidized loans.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Schemes Grid -->
+    <div class="row g-4" id="schemesContainer">
+        {% for scheme in schemes %}
+        <div class="col-lg-6">
+            <div class="card glass-card border-0 p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-light text-dark border px-3 py-1 rounded-pill small fw-semibold">{{ scheme.category }}</span>
+                        <i class="fa-solid {{ scheme.icon }} {{ scheme.color }} fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-3">{{ scheme.title }}</h5>
+                    
+                    <div class="mb-3 p-3 rounded-3 bg-white border">
+                        <h6 class="fw-bold text-success small mb-1"><i class="fa-solid fa-gift me-2"></i>Key Benefits (लाभ):</h6>
+                        <p class="text-muted small mb-0">{{ scheme.benefit }}</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="fw-bold text-dark small mb-1"><i class="fa-solid fa-user-check me-2 text-primary"></i>Eligibility (पात्रता):</h6>
+                        <p class="text-muted small mb-0">{{ scheme.eligibility }}</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-dark small mb-1"><i class="fa-solid fa-file-lines me-2 text-warning"></i>Required Documents (जरूरी दस्तावेज):</h6>
+                        <p class="text-muted small mb-0">{{ scheme.documents }}</p>
+                    </div>
+                </div>
+                
+                <a href="{{ scheme.link }}" target="_blank" class="btn btn-outline-success w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2">
+                    <span>Apply / Official Portal (ऑनलाइन आवेदन करें)</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square small"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
